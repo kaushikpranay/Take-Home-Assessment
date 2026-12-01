@@ -106,7 +106,8 @@ def run_letter_agent(
         {
             "role": "user",
             "content": (
-                "Triage the following tokenized payer denial letter using approved SOPs.\n\n"
+                "Triage the following tokenized payer denial letter using approved SOPs "
+                "(identify any Claim Adjustment Reason Code / CARC and denial reason).\n\n"
                 "<DENIAL_LETTER_DATA>\n"
                 f"{tok_res.tokenized_text}\n"
                 "</DENIAL_LETTER_DATA>"

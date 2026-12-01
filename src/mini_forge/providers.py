@@ -6,7 +6,7 @@ Inputs:
 Outputs:
     ProviderResponse with deterministic tool calls and simulated token counts.
 Failure behaviour:
-    Never inspects labels.json, raw PHI, or document IDs. Flags for human review
+    Never inspects ground-truth label files, raw PHI, or document IDs. Flags for human review
     if no matching approved SOP can be resolved.
 """
 

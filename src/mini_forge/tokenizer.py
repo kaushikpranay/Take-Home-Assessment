@@ -299,7 +299,7 @@ def tokenize_letter(text: str, correlation_id: str, vault: Vault) -> Tokenizatio
         name for name, pat in _INJECTION_PATTERNS if pat.search(normalized_text)
     ]
 
-    # Store tokens for all captured PHI (even if failing closed, e.g., DOC-011 needs claim_number for flag)
+    # Store tokens for all captured PHI (even if failing closed, e.g., unreadable letters need claim_number for flag)
     tokens: dict[str, str] = {}
     tokenized = normalized_text
     order = ("patient_name", "claim_number", "member_id", "date_of_birth", "date_of_service")

@@ -50,7 +50,12 @@ class PricingConfig:
 
     def compute_cost(self, model: str, prompt_tokens: int, completion_tokens: int) -> float:
         """Compute USD cost for a single model call."""
-        price = self.models.get(model, self.default)
+        if model in self.models:
+            price = self.models[model]
+        elif model.startswith("mock"):
+            price = self.models.get("mock", ModelPrice(0.0, 0.0))
+        else:
+            price = self.default
         cost = (
             (max(0, prompt_tokens) / 1_000_000.0) * price.input_per_1m_usd
             + (max(0, completion_tokens) / 1_000_000.0) * price.output_per_1m_usd
