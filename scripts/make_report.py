@@ -25,6 +25,15 @@ def _git(args: list[str]) -> str:
     return res.stdout.strip() if res.returncode == 0 else "unknown"
 
 
+def _read_text_auto(path: pathlib.Path) -> str:
+    if not path.exists():
+        return ""
+    raw = path.read_bytes()
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16").strip()
+    return raw.decode("utf-8-sig", errors="replace").strip()
+
+
 def _load_json(path: pathlib.Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -84,11 +93,11 @@ def main() -> int:
     hard_path = tmp_dir / "hardcoding_output.txt"
     frozen_path = tmp_dir / "verify_frozen_output.txt"
 
-    eval_txt = eval_txt_path.read_text(encoding="utf-8").strip() if eval_txt_path.exists() else ""
+    eval_txt = _read_text_auto(eval_txt_path)
     eval_summary = _load_json(eval_json_path) if eval_json_path.exists() else {}
     mutations = _load_json(mut_path) if mut_path.exists() else []
-    hard_out = hard_path.read_text(encoding="utf-8").strip() if hard_path.exists() else ""
-    frozen_out = frozen_path.read_text(encoding="utf-8").strip() if frozen_path.exists() else ""
+    hard_out = _read_text_auto(hard_path)
+    frozen_out = _read_text_auto(frozen_path)
 
     edge_passed = sum(1 for v in tests_by_id.values() if v["outcome"] == "passed")
     gates_passed = sum(1 for v in gates.values() if v == "passed")
@@ -197,7 +206,7 @@ def main() -> int:
 ## 9. Reviewer Re-Run Commands
 ```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
 python run.py --input documents/
 python eval.py
