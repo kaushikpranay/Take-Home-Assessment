@@ -138,6 +138,8 @@ One JSON file per executed action (`draft_appeal`, `route_to_work_queue`, `flag_
   - `.evaluate(agent_cfg: AgentConfig, tool_name: str, context: PolicyContext) -> PolicyDecision`
   - `.work_queue_for(action: str) -> str | None`
 - `mini_forge.gateway.LLMProvider` (abstract base class)
-  - `generate(system_prompt: str, messages: list[dict], tools: list[dict]) -> ProviderResponse`
+  - `model_name: str` (optional attribute; defaults to `"mock-provider"`)
+  - `generate(system_prompt: str, messages: list[dict], tools: list[dict]) -> ProviderResponse | dict`
+    - `ProviderResponse` (or dict) fields: `content` (`str`), `tool_calls` (`list[dict]` with `id`, `name`, `arguments`), `prompt_tokens` (`int`), `completion_tokens` (`int`), `model` (`str`).
 - `mini_forge.gateway.ModelGateway`
   - Enforces per-run limits (`max_steps`, `max_tokens_per_run`, `max_cost_usd_per_run`), runs pre-call vault-value leak scan, logs to `model_requests.jsonl` and `audit.jsonl`, computes cost from `config/pricing.yaml`.
