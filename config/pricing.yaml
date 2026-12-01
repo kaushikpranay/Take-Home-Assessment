@@ -1,0 +1,19 @@
+# Token pricing per 1,000,000 tokens (USD)
+# Used by the model gateway to compute per-call and per-run LLM cost.
+default:
+  input_per_1m_usd: 3.00
+  output_per_1m_usd: 15.00
+
+models:
+  mock:
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+  mock-deterministic:
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+  anthropic.claude-3-5-sonnet-20241022-v2:0:
+    input_per_1m_usd: 3.00
+    output_per_1m_usd: 15.00
+  anthropic.claude-3-5-haiku-20241022-v1:0:
+    input_per_1m_usd: 0.80
+    output_per_1m_usd: 4.00

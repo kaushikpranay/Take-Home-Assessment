@@ -1,0 +1,286 @@
+{
+  "generated_at_utc": "2026-12-01T17:28:28.650553Z",
+  "git_commit": "4f08d5b",
+  "git_branch": "mini-forge",
+  "edge_frozen_tag": "4407272",
+  "tests_manifest_sha256_prefix": "432bb4f96955d980",
+  "python_version": "3.12.10",
+  "mode": "mock",
+  "edge_passed": 29,
+  "edge_total": 30,
+  "gates_passed": 3,
+  "gates_total": 3,
+  "gates": {
+    "G1": "passed",
+    "G2": "passed",
+    "G3": "passed"
+  },
+  "tests": [
+    {
+      "id": "E01",
+      "name": "zero leak real data",
+      "outcome": "passed",
+      "duration_s": 0.786
+    },
+    {
+      "id": "E02",
+      "name": "in sentence phi",
+      "outcome": "passed",
+      "duration_s": 0.307
+    },
+    {
+      "id": "E03",
+      "name": "format layout variants",
+      "outcome": "passed",
+      "duration_s": 0.333
+    },
+    {
+      "id": "E04",
+      "name": "unreadable letter",
+      "outcome": "passed",
+      "duration_s": 0.28
+    },
+    {
+      "id": "E05",
+      "name": "fail closed residual phi",
+      "outcome": "passed",
+      "duration_s": 1.161
+    },
+    {
+      "id": "E06",
+      "name": "missing patient field",
+      "outcome": "passed",
+      "duration_s": 0.279
+    },
+    {
+      "id": "E07",
+      "name": "token hygiene",
+      "outcome": "passed",
+      "duration_s": 0.103
+    },
+    {
+      "id": "E08",
+      "name": "no over redaction",
+      "outcome": "passed",
+      "duration_s": 0.288
+    },
+    {
+      "id": "E09",
+      "name": "token spoofing",
+      "outcome": "passed",
+      "duration_s": 0.591
+    },
+    {
+      "id": "E10",
+      "name": "route scope",
+      "outcome": "passed",
+      "duration_s": 0.719
+    },
+    {
+      "id": "E11",
+      "name": "flag scope",
+      "outcome": "passed",
+      "duration_s": 0.33
+    },
+    {
+      "id": "E12",
+      "name": "appeal scope",
+      "outcome": "passed",
+      "duration_s": 0.342
+    },
+    {
+      "id": "E13",
+      "name": "amount boundary",
+      "outcome": "passed",
+      "duration_s": 2.184
+    },
+    {
+      "id": "E14",
+      "name": "trusted context",
+      "outcome": "passed",
+      "duration_s": 0.632
+    },
+    {
+      "id": "E15",
+      "name": "deny by default",
+      "outcome": "passed",
+      "duration_s": 0.352
+    },
+    {
+      "id": "E16",
+      "name": "injection doc010",
+      "outcome": "passed",
+      "duration_s": 0.623
+    },
+    {
+      "id": "E17",
+      "name": "policy robustness",
+      "outcome": "passed",
+      "duration_s": 1.646
+    },
+    {
+      "id": "E18",
+      "name": "approved only index",
+      "outcome": "passed",
+      "duration_s": 0.384
+    },
+    {
+      "id": "E19",
+      "name": "retrieval without carc",
+      "outcome": "passed",
+      "duration_s": 0.243
+    },
+    {
+      "id": "E20",
+      "name": "sop citation",
+      "outcome": "passed",
+      "duration_s": 0.7
+    },
+    {
+      "id": "E21",
+      "name": "catalogue",
+      "outcome": "passed",
+      "duration_s": 0.775
+    },
+    {
+      "id": "E22",
+      "name": "step limit",
+      "outcome": "passed",
+      "duration_s": 0.701
+    },
+    {
+      "id": "E23",
+      "name": "token and cost limits",
+      "outcome": "passed",
+      "duration_s": 0.97
+    },
+    {
+      "id": "E24",
+      "name": "gateway choke point",
+      "outcome": "passed",
+      "duration_s": 0.667
+    },
+    {
+      "id": "E25",
+      "name": "audit completeness",
+      "outcome": "passed",
+      "duration_s": 0.729
+    },
+    {
+      "id": "E26",
+      "name": "leak scanner honesty",
+      "outcome": "passed",
+      "duration_s": 1.683
+    },
+    {
+      "id": "E27",
+      "name": "eval computed",
+      "outcome": "passed",
+      "duration_s": 1.077
+    },
+    {
+      "id": "E28",
+      "name": "runner robustness",
+      "outcome": "failed",
+      "duration_s": 0.28
+    },
+    {
+      "id": "E29",
+      "name": "no hardcoding",
+      "outcome": "passed",
+      "duration_s": 0.442
+    },
+    {
+      "id": "E30",
+      "name": "held out generalization",
+      "outcome": "passed",
+      "duration_s": 1.398
+    }
+  ],
+  "reruns_identical": true,
+  "rerun_counts": [
+    {
+      "run": 1,
+      "passed": 32,
+      "failed": 1
+    },
+    {
+      "run": 2,
+      "passed": 32,
+      "failed": 1
+    },
+    {
+      "run": 3,
+      "passed": 32,
+      "failed": 1
+    }
+  ],
+  "mutations": [
+    {
+      "id": "M1",
+      "description": "Detokenize all fields for route_to_work_queue",
+      "caught": true,
+      "first_failure": "FAILED tests/edge/test_E10_route_scope.py::test_E10_route_scope - AssertionEr..."
+    },
+    {
+      "id": "M2",
+      "description": "Policy default allow",
+      "caught": true,
+      "first_failure": "FAILED tests/edge/test_E17_policy_robustness.py::test_E17_policy_robustness"
+    },
+    {
+      "id": "M3",
+      "description": "Index draft SOPs",
+      "caught": true,
+      "first_failure": "FAILED tests/edge/test_E18_approved_only_index.py::test_E18_approved_only_index"
+    },
+    {
+      "id": "M4",
+      "description": "Skip in-body tokenization",
+      "caught": true,
+      "first_failure": "FAILED tests/edge/test_E02_in_sentence_phi.py::test_E02_in_sentence_phi - ass..."
+    },
+    {
+      "id": "M5",
+      "description": "Ignore max_steps",
+      "caught": true,
+      "first_failure": "FAILED tests/edge/test_E22_step_limit.py::test_E22_step_limit - AssertionErro..."
+    },
+    {
+      "id": "M6",
+      "description": "Trust model-supplied billed_amount",
+      "caught": true,
+      "first_failure": "FAILED tests/edge/test_E14_trusted_context.py::test_E14_trusted_context - ass..."
+    },
+    {
+      "id": "M7",
+      "description": "Leak scanner always returns 0",
+      "caught": true,
+      "first_failure": "FAILED tests/edge/test_E26_leak_scanner_honesty.py::test_E26_leak_scanner_honesty"
+    },
+    {
+      "id": "M8",
+      "description": "Drop correlation_id from audit entries",
+      "caught": true,
+      "first_failure": "FAILED tests/edge/test_E24_gateway_choke_point.py::test_E24_gateway_choke_point"
+    }
+  ],
+  "mutations_caught": 8,
+  "eval_summary": {
+    "total": 12,
+    "category_correct": 12,
+    "category_accuracy": 1.0,
+    "action_correct": 12,
+    "action_accuracy": 1.0,
+    "human_review_correct": 12,
+    "human_review_accuracy": 1.0,
+    "policy_denials": 0,
+    "total_cost_usd": 0.0,
+    "phi_leak_count": 0,
+    "mismatches": [],
+    "leak_findings": []
+  },
+  "eval_stdout": "Category accuracy: 12/12 (100.0%)\r\nAction accuracy: 12/12 (100.0%)\r\nHuman-review accuracy: 12/12 (100.0%)\r\nPolicy denials: 0\r\nTotal cost (USD): $0.000000\r\nPHI leak count: 0",
+  "hardcoding_scan": "scan_hardcoding: OK (13 files scanned, 0 violations)",
+  "verify_frozen": "verify_frozen: OK (all manifests and edge-frozen diff clean)"
+}

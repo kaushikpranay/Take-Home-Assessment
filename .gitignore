@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+vault/
+outbox/
+logs/
+reports/tmp/
+Prompt_for_Antigravity.md
+.coverage
+htmlcov/
