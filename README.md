@@ -71,8 +71,12 @@ flowchart LR
 
 ## Evaluation Results
 
-> Pending final Phase 5 run capture (see `reports/FINAL_REPORT.md` once generated).
+Measured by `python eval.py` on the 12 letters in `documents/` (`LLM_MODE=mock`):
 
+- **Category accuracy**: `12/12 (100.0%)`
+- **Action accuracy**: `12/12 (100.0%)`
+- **Human-review accuracy**: `12/12 (100.0%)`
+- **Policy denials**: `0`
 - **PHI leak count**: `0` (verified by `eval.py` across `logs/model_requests.jsonl`)
 - **Total LLM cost of one full run**: `$0.000000` (mock mode)
 
