@@ -31,12 +31,13 @@ from typing import Any
 import yaml
 
 
-def _git(repo: pathlib.Path, *args: str) -> tuple[int, str]:
+def _git(repo: pathlib.Path, *args: str, strip: bool = True) -> tuple[int, str]:
     try:
         res = subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True)
     except FileNotFoundError:
         return 127, ""
-    return res.returncode, res.stdout.strip()
+    # Porcelain output must keep its leading status columns, so callers can opt out of stripping.
+    return res.returncode, res.stdout.strip() if strip else res.stdout
 
 
 def _clean(text: str) -> str:
@@ -90,8 +91,8 @@ def _stale_reason(repo: pathlib.Path, res_commit: str) -> str | None:
         files = [f for f in changed.splitlines() if f]
         if rc2 != 0 or any(not f.startswith("reports/") for f in files):
             return f"results are for commit {res_commit[:10]} but HEAD is {head[:10]} (stale)"
-    rc3, status = _git(repo, "status", "--porcelain")
-    dirty = [ln for ln in status.splitlines() if ln and "reports/" not in ln[3:]]
+    _rc, status = _git(repo, "status", "--porcelain", strip=False)
+    dirty = [ln for ln in status.splitlines() if ln and not ln[3:].startswith("reports/")]
     if dirty:
         return f"working tree is dirty outside reports/: {dirty[:3]}"
     return None

@@ -23,9 +23,11 @@ def _run(cmd: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
 
 
-def _git(*args: str) -> str:
+def _git(*args: str, strip: bool = True) -> str:
     res = _run(["git", *args])
-    return res.stdout.strip() if res.returncode == 0 else ""
+    if res.returncode != 0:
+        return ""
+    return res.stdout.strip() if strip else res.stdout
 
 
 def main() -> int:
@@ -74,13 +76,13 @@ def main() -> int:
     if mpath.exists():
         mutations = json.loads(mpath.read_text(encoding="utf-8"))
 
-    status = _git("status", "--porcelain")
+    status = _git("status", "--porcelain", strip=False)
     bundle = {
         "schema": 2,
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
         "git_commit": _git("rev-parse", "HEAD"),
         "git_branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
-        "git_dirty_outside_reports": [ln for ln in status.splitlines() if "reports/" not in ln[3:]],
+        "git_dirty_outside_reports": [ln for ln in status.splitlines() if ln and not ln[3:].startswith("reports/")],
         "tags": {t: _git("rev-parse", "--verify", "--quiet", f"{t}^{{commit}}") or None
                  for t in _git("tag", "-l").splitlines()},
         "python_version": platform.python_version(),
