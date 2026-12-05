@@ -2,3 +2,4 @@
 # suite_dir | manifest_path | original_commit | baseline_commit | allowed_changes (';' separated)
 # tests/edge: original freeze 440727200e1d7b69fbd3291e924323eded1624306e2b425c4d3de5fc304b0b24 (tag edge-frozen); human-authorized amendment commit 227f130828acb197ee45067278390795dacc73954eb5db5db25f0193a1a9ca60 (tag edge-amended-1).
 tests/edge | tests/edge/MANIFEST.sha256 | 440727200e1d7b69fbd3291e924323eded1624306e2b425c4d3de5fc304b0b24 | 227f130828acb197ee45067278390795dacc73954eb5db5db25f0193a1a9ca60 | tests/edge/MANIFEST.sha256;tests/edge/test_E28_runner_robustness.py
+tests/edge_v2 | tests/edge_v2/MANIFEST.sha256 | 0547e7abb1534fe3d1b0fa18d9c74b994b2103dba05ddeb511cc5f94838e580d | 0547e7abb1534fe3d1b0fa18d9c74b994b2103dba05ddeb511cc5f94838e580d | 
