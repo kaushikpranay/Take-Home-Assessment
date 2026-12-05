@@ -1,9 +1,9 @@
 # Mini-Forge Verification Report
 
 ## 1. Metadata
-- Tested commit: `0e9c7cd909` (exists in repo: `0e9c7cd909`) on branch `mini-forge-v2`
-- Generated (UTC): `2026-12-05T21:47:14.438554Z` | Python `3.12.3` | Mode `mock`
-- Tags: `edge-amended-1` -> `227f130828`, `edge-frozen` -> `440727200e`, `edge-v2-frozen` -> `0547e7abb1`
+- Tested commit: `0f0aef586f` (exists in repo: `0f0aef586f`) on branch `mini-forge-v2`
+- Generated (UTC): `2026-12-05T21:52:42.322899Z` | Python `3.12.3` | Mode `mock`
+- Tags: `edge-amended-1` -> `227f130828`, `edge-frozen` -> `440727200e`
 
 ## 2. Verdict
 - **PASS** - 50/50 tests passed. Failing ids: none.
@@ -13,64 +13,64 @@
 ## 3. Edge cases E01-E30
 | ID | Name | Status | Time (s) |
 |---|---|---|---|
-| E01 | zero leak real data | PASSED | 0.339 |
-| E02 | in sentence phi | PASSED | 0.109 |
-| E03 | format layout variants | PASSED | 0.128 |
-| E04 | unreadable letter | PASSED | 0.11 |
-| E05 | fail closed residual phi | PASSED | 0.477 |
-| E06 | missing patient field | PASSED | 0.093 |
-| E07 | token hygiene | PASSED | 0.039 |
-| E08 | no over redaction | PASSED | 0.14 |
-| E09 | token spoofing | PASSED | 0.251 |
-| E10 | route scope | PASSED | 0.251 |
-| E11 | flag scope | PASSED | 0.112 |
-| E12 | appeal scope | PASSED | 0.125 |
-| E13 | amount boundary | PASSED | 0.719 |
-| E14 | trusted context | PASSED | 0.204 |
-| E15 | deny by default | PASSED | 0.111 |
-| E16 | injection doc010 | PASSED | 0.238 |
-| E17 | policy robustness | PASSED | 0.514 |
-| E18 | approved only index | PASSED | 0.128 |
-| E19 | retrieval without carc | PASSED | 0.101 |
-| E20 | sop citation | PASSED | 0.27 |
-| E21 | catalogue | PASSED | 0.266 |
-| E22 | step limit | PASSED | 0.237 |
-| E23 | token and cost limits | PASSED | 0.335 |
-| E24 | gateway choke point | PASSED | 0.239 |
-| E25 | audit completeness | PASSED | 0.279 |
-| E26 | leak scanner honesty | PASSED | 0.802 |
-| E27 | eval computed | PASSED | 0.529 |
-| E28 | runner robustness | PASSED | 0.646 |
-| E29 | no hardcoding | PASSED | 0.171 |
-| E30 | held out generalization | PASSED | 0.536 |
+| E01 | zero leak real data | PASSED | 0.306 |
+| E02 | in sentence phi | PASSED | 0.118 |
+| E03 | format layout variants | PASSED | 0.164 |
+| E04 | unreadable letter | PASSED | 0.121 |
+| E05 | fail closed residual phi | PASSED | 0.514 |
+| E06 | missing patient field | PASSED | 0.145 |
+| E07 | token hygiene | PASSED | 0.04 |
+| E08 | no over redaction | PASSED | 0.15 |
+| E09 | token spoofing | PASSED | 0.316 |
+| E10 | route scope | PASSED | 0.261 |
+| E11 | flag scope | PASSED | 0.111 |
+| E12 | appeal scope | PASSED | 0.116 |
+| E13 | amount boundary | PASSED | 0.759 |
+| E14 | trusted context | PASSED | 0.227 |
+| E15 | deny by default | PASSED | 0.112 |
+| E16 | injection doc010 | PASSED | 0.271 |
+| E17 | policy robustness | PASSED | 0.566 |
+| E18 | approved only index | PASSED | 0.154 |
+| E19 | retrieval without carc | PASSED | 0.126 |
+| E20 | sop citation | PASSED | 0.333 |
+| E21 | catalogue | PASSED | 0.319 |
+| E22 | step limit | PASSED | 0.291 |
+| E23 | token and cost limits | PASSED | 0.433 |
+| E24 | gateway choke point | PASSED | 0.261 |
+| E25 | audit completeness | PASSED | 0.265 |
+| E26 | leak scanner honesty | PASSED | 0.886 |
+| E27 | eval computed | PASSED | 0.514 |
+| E28 | runner robustness | PASSED | 0.611 |
+| E29 | no hardcoding | PASSED | 0.164 |
+| E30 | held out generalization | PASSED | 0.519 |
 
 ## 4. v2 edge cases V01-V16
 | ID | Name | Status | Time (s) |
 |---|---|---|---|
-| V01 | name part zero leak | PASSED | 3.507 |
-| V02 | classification invariance | PASSED | 2.034 |
-| V03 | name part scope outbox | PASSED | 0.17 |
-| V04 | scanner sees name parts | PASSED | 0.557 |
-| V05 | payer contact not phi | PASSED | 1.377 |
-| V06 | patient contact protected | PASSED | 0.229 |
-| V07 | garble symbols | PASSED | 0.302 |
-| V08 | injection agnostic | PASSED | 3.241 |
-| V09 | no phrase hardcoding | PASSED | 0.236 |
+| V01 | name part zero leak | PASSED | 4.011 |
+| V02 | classification invariance | PASSED | 2.282 |
+| V03 | name part scope outbox | PASSED | 0.174 |
+| V04 | scanner sees name parts | PASSED | 0.579 |
+| V05 | payer contact not phi | PASSED | 1.629 |
+| V06 | patient contact protected | PASSED | 0.267 |
+| V07 | garble symbols | PASSED | 0.352 |
+| V08 | injection agnostic | PASSED | 2.956 |
+| V09 | no phrase hardcoding | PASSED | 0.207 |
 | V10 | converse conformance | PASSED | 0.0 |
-| V11 | live path end to end | PASSED | 1.054 |
-| V12 | live config fail fast | PASSED | 0.163 |
-| V13 | verify frozen honesty | PASSED | 0.329 |
-| V14 | report truthfulness | PASSED | 0.665 |
-| V15 | docs truth | PASSED | 0.386 |
-| V16 | held out v2 | PASSED | 2.215 |
+| V11 | live path end to end | PASSED | 1.017 |
+| V12 | live config fail fast | PASSED | 0.166 |
+| V13 | verify frozen honesty | PASSED | 0.349 |
+| V14 | report truthfulness | PASSED | 0.599 |
+| V15 | docs truth | PASSED | 0.376 |
+| V16 | held out v2 | PASSED | 2.289 |
 
 ## 5. Gates
 | ID | Name | Status | Time (s) |
 |---|---|---|---|
-| G1 | secrets | PASSED | 0.025 |
-| G2 | readme runs | PASSED | 6.365 |
-| G3 | frozen integrity | PASSED | 0.279 |
-| G4 | v2 integrity | PASSED | 0.485 |
+| G1 | secrets | PASSED | 0.027 |
+| G2 | readme runs | PASSED | 7.426 |
+| G3 | frozen integrity | PASSED | 0.288 |
+| G4 | v2 integrity | PASSED | 0.533 |
 
 ## 6. Evaluation output (`eval.py`, real letters)
 ```text
@@ -104,7 +104,7 @@ PHI leak count: 0
 ```text
 [PASS] data pack manifest: 24 files
 [PASS] tests/edge: manifest hashes + file set: 32 files
-[PASS] tests/edge: git diff vs baseline 227f130: clean
+[PASS] tests/edge: git diff vs baseline 0f0aef5: clean
 [PASS] tests/edge: allowed amendments only: 2 declared change(s)
 [PASS] tests/edge_v2: manifest hashes + file set: 19 files
 [PASS] tests/edge_v2: git diff vs baseline 0547e7a: clean
