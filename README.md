@@ -20,7 +20,7 @@ Mini-Forge is an unattended batch payer-denial triage system that processes heal
    ```bash
    cp .env.example .env
    ```
-   Keep `LLM_MODE=mock` for deterministic offline execution, or set `LLM_MODE=live` with AWS Bedrock credentials (`AWS_REGION`, `BEDROCK_MODEL_ID`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) in `.env`.
+   Keep `LLM_MODE=mock` for deterministic offline execution. For live mode set `LLM_MODE=live` plus `AWS_REGION`, `BEDROCK_MODEL_ID` (a model id or inference profile you have access to; there is no default) and AWS credentials in `.env`. Live mode exits with an explicit error if the model id or region is missing.
 4. **Run the batch triage pipeline:**
    ```bash
    python run.py --input documents/
@@ -51,6 +51,7 @@ flowchart LR
 
 - **Batch runner (`run.py` / `src/mini_forge/runner.py`)**: Unattended `.txt` processor; isolates per-letter failures and resets run outputs idempotently.
 - **Tokenizer & Vault (`tokenizer.py`, `vault.py`)**: Replaces PHI (`patient_name`, `date_of_birth`, `member_id`, `claim_number`, `date_of_service`) across headers, in-sentence mentions, and format variants before any model call.
+- **Injection guard (`injection_guard.py`)**: Generic, config-driven detector (override language, text addressed to a machine, role/template markers, mentions of any tool name from `policies.yaml`/`agents.yaml`). It raises the `injection_suspected` audit event and keeps instruction-like clauses out of the offline mock's SOP query. It is not the security boundary: letter text is always untrusted data, and every tool call still passes the deny-by-default policy.
 - **SOP Index (`sop_index.py`)**: BM25 + bigram retriever indexing **only** SOPs with front-matter `status: approved`.
 - **Model Gateway (`gateway.py`, `providers.py`)**: Sole choke point for LLM calls; enforces per-run limits (`max_steps`, `max_tokens_per_run`, `max_cost_usd_per_run`) and pre-call vault leak scans.
 - **Policy & Scoped Tools (`policy.py`, `tools.py`)**: Two-layer deny-by-default check (`agents.yaml` + `policies.yaml`) using code-parsed context (`billed_amount`, CARC cross-check) and field-scoped de-tokenization.
@@ -58,7 +59,8 @@ flowchart LR
 ## How PHI Stays Away from the Model
 
 1. **Pre-model tokenization**: All 5 PHI fields and their layout/date/name variants are swapped for random, non-derived `[FIELD_TYPE_hex]` tokens stored per `correlation_id` in SQLite (`vault/phi_vault.db`).
-2. **Fail-closed gating**: Missing `patient_name`, garbled/unreadable text, unparseable billed amounts, or residual PHI patterns (`SSN`, phone, email, birth-context dates) abort before any model call and flag the letter for human review.
+2. **Fail-closed gating**: Missing `patient_name`, garbled/unreadable text, unparseable billed amounts, or residual PHI (`SSN`, birth-context dates, patient or unattributed phone/email/street address) abort before any model call and flag the letter for human review. The payer's own contact details (letterhead, toll-free numbers, "Provider Services"/fax lines, role mailboxes such as `claims@...`) are not PHI and do not trigger this.
+   Patient-name **parts** (surname, first name, hyphen components) are tokenized wherever they occur, accent- and case-insensitively; a part that is also an ordinary word (header label or approved-SOP vocabulary) is only tokenized when anchored to an honorific or label ("Ms. Rose").
 3. **Gateway defence-in-depth scan**: Immediately before every provider call, `ModelGateway` checks the serialized payload against all vault values (and variants) for that `correlation_id`; any match triggers `gateway_block` with 0 provider calls.
 4. **Scoped de-tokenization**: Only `ToolExecutor`, after an `allow` policy decision, resolves the exact fields permitted by `policies.yaml` (`date_of_birth` is never released by any tool; foreign/spoofed tokens never resolve).
 5. **Log hygiene**: `logs/audit.jsonl` records only event metadata and released field names—never raw PHI values or letter text.
@@ -71,14 +73,31 @@ flowchart LR
 
 ## Evaluation Results
 
-Measured by `python eval.py` on the 12 letters in `documents/` (`LLM_MODE=mock`):
+Measured by `python eval.py` on the 12 letters in `documents/` (`LLM_MODE=mock`), output verbatim:
 
-- **Category accuracy**: `12/12 (100.0%)`
-- **Action accuracy**: `12/12 (100.0%)`
-- **Human-review accuracy**: `12/12 (100.0%)`
-- **Policy denials**: `0`
-- **PHI leak count**: `0` (verified by `eval.py` across `logs/model_requests.jsonl`)
-- **Total LLM cost of one full run**: `$0.000000` (mock mode)
+```text
+Category accuracy: 12/12 (100.0%)
+Action accuracy: 12/12 (100.0%)
+Human-review accuracy: 12/12 (100.0%)
+Policy denials: 0
+Total cost (USD): $0.000000
+PHI leak count: 0
+```
+
+The leak scan now also searches for patient-name parts (not only full values) and prints `(of which patient-name-part leaks: N)`.
+
+## Tests
+
+- `tests/edge/`: 30 frozen edge cases (E01-E30) + gates G1-G3. One fixture line in E28 was fixed by the repository owner (see `docs/TEST_AMENDMENTS.md`).
+- `tests/edge_v2/`: 16 frozen edge cases (V01-V16) + gate G4 covering name-part leaks, payer-vs-patient contact details, injection wording independence, the Bedrock request format (fake client), live-config fail-fast, verifier and report honesty, and a 60-letter generated held-out set (plus the 11 originals as baselines).
+- `python scripts/verify_frozen.py` checks hashes, file sets and git baselines for every frozen suite (registry: `docs/FREEZE_REGISTRY.txt`); it reports SKIPPED checks instead of claiming a pass.
+- `python scripts/run_all_checks.py` then `python scripts/make_report.py` produce `reports/FINAL_REPORT.md` from measured outputs only; the report generator refuses stale or dirty input.
+
+## Live run
+
+Live run: NOT YET EXECUTED
+
+No AWS credentials were available when this was built. Live mode (`BedrockConverseProvider`) is covered by tests that drive it with a fake client (request format, alternation, PHI-free payloads, limits, retries) but has not run against the real service. Replace this section with the model id, date and measured `eval.py` output after a real run.
 
 ## Mock-Mode Statement
 
@@ -91,7 +110,9 @@ See [docs/DECISIONS.md](docs/DECISIONS.md) for the full record of architectural 
 ## Known Limitations
 
 - Pure-Python BM25 SOP retrieval relies on lexical/bigram overlap rather than dense semantic embeddings.
-- Live AWS Bedrock mode (`BedrockConverseProvider`) is implemented via `boto3` Converse API but has not been executed live without AWS credentials.
+- Live AWS Bedrock mode (`BedrockConverseProvider`) is implemented via the `boto3` Converse API and tested with a fake client only (see "Live run").
+- The injection guard and the payer-vs-patient contact rules are heuristics; unknown context is protected (fail closed), which can over-flag a letter that has an unusual contact line.
+- The vault is a plain SQLite file; encryption at rest is not implemented.
 - Unlabelled free-text patient names occurring solely in prose without headers or birth-context indicators are not guaranteed to be captured unless matched by residual detectors.
 
 ## AI Usage

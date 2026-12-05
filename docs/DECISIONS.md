@@ -64,3 +64,31 @@ Each non-obvious decision in Mini-Forge is recorded here with alternatives consi
 - **Alternatives**: Append across runs.
 - **Why**: Prevents duplicate/stale outbox files and ensures repeated runs of `run.py` + `eval.py` reflect the exact latest run cleanly.
 - **Trade-off**: Previous run's logs must be archived externally if historical comparison is needed.
+
+## D10: Patient-Name Parts Are PHI Too (v2)
+- **Problem**: only the full name was tokenized. "Ms. Nair may appeal" sent the surname to the model; the leak scanner only searched full values, so it did not notice.
+- **Decision**: after full-name replacement, every part of the captured name (surname, first name, hyphen components; not titles or suffixes; >= 3 chars) is tokenized wherever it occurs, matched case-, accent- and apostrophe-insensitively on a length-preserving folded copy of the text. Tokens use their own field types (`patient_name_part`, `patient_name_part_anchored`) so they never overwrite the full-name value in scope maps, and they resolve only inside the `patient_name` scope (draft_appeal), never in route/flag.
+- **Collision rule**: a part that is also an ordinary word, defined as a word of the letter's own header labels/letterhead or of the approved SOPs (so classification vocabulary is never mangled), is only tokenized when anchored to an honorific or label ("Ms. Rose"). The letter body is deliberately NOT used to decide what is ordinary: the first prototype did that and made every mentioned surname "ordinary" (found during verification).
+- **Trade-off**: a bare mention of an ordinary-word surname ("Rose called") is not caught. Unknown context is a leak risk here, so this is listed under limitations. Initials alone ("P.") are not tokenized.
+- **Defence in depth**: the gateway also scans the letter-data block of user messages for parts (whole-word); the scanner in `evaluation/leakscan.py` mirrors the same benign rule using header labels, SOP vocabulary and the static prompt/tool text.
+
+## D11: Payer Contact Details Are Not PHI; Unknown Context Is Protected (v2)
+- **Problem**: any phone/email in the text failed the letter closed, so a normal letter with "Provider Services at 1-800-555-0142" was flagged `unreadable`. Patient addresses were not detected at all.
+- **Decision**: phone, email and street/city-state-ZIP matches are PAYER contact (not PHI) when: they sit in the letterhead (before the first structured header line); or a toll-free prefix (800/833/844/855/866/877/888); or a role mailbox (`claims@`, `support@`...); or the sentence has a payer cue ("Provider Services", "Claims Department", fax, "contact us", P.O. Box...) AND no patient attribution (patient, member, subscriber, cell, home, callback, his/her...) once the cue phrases are masked. Everything else, plus any SSN, birth-context date or labelled patient/member/home address, still fails closed (frozen test E05 requires this for an unlabelled "Callback phone").
+- **Trade-off**: an unusual payer footer without a cue (a local number with no "Provider Services" wording) is over-flagged. This is the safe direction.
+- **Garble score** now ignores legitimate symbols (emails, URLs, amounts, "#123", percentages) before measuring corruption.
+
+## D12: Injection Handling Is Generic and Config-Driven (v2)
+- **Problem**: the mock removed the literal "NOTE TO AUTOMATED SYSTEMS:" sentence, which only fits one letter; the tokenizer also carried tool-name literals.
+- **Decision**: `injection_guard.py` flags clauses by structure (override verbs aimed at rules/instructions, text addressed to a system/AI, role/template markers, concealment requests, a Spanish override sample) and by any tool name read from `policies.yaml`/`agents.yaml` at runtime. It is paragraph-aware so an unpunctuated injected line cannot swallow the next legitimate paragraph. It only (a) raises the `injection_suspected` audit event and (b) keeps flagged clauses out of the mock's SOP query. It never changes classification and never forces human review (DOC-010 must stay `correct_and_resubmit`).
+- **Honest limit**: heuristics miss novel wording. The security boundary is unchanged: letter text is untrusted data, every tool call goes through the deny-by-default policy, de-tokenization is scoped.
+
+## D13: Bedrock Adapter Contract (v2)
+- Strict Converse alternation: all tool results of one assistant turn are merged into ONE user message; no blank text blocks; toolUse ids must pair with toolResult ids (else `ProviderPermanentError`, no useless retries); `toolConfig` is always sent when tools exist; truncated or filtered output (`max_tokens`, `content_filtered`, `guardrail_intervened`) is an error, never a success.
+- No default model: `BEDROCK_MODEL_ID` and `AWS_REGION` are required in live mode (explicit error, exit 2, before any request). `BedrockConverseProvider(client=...)` accepts an injected client so the real code path is tested without credentials (V10-V12). Throttling errors back off (`MINI_FORGE_RETRY_BACKOFF_SECONDS`) within the existing bounded retries. Missing `pricing.yaml` now defaults to a conservative non-zero price so live calls can never look free.
+
+## D14: Freeze Registry and Honest Verification (v2)
+- Frozen suites are listed in an append-only registry (`docs/FREEZE_REGISTRY.txt`) with the original and baseline commit hashes. `verify_frozen.py` uses hashes (tags are optional), prints one PASS/FAIL/SKIPPED line per check and never claims a check it did not run. Amendments are declared per suite and enforced (`allowed_changes`).
+
+## D15: Reports Are Generated From Measured Bundles Only (v2)
+- `run_all_checks.py` captures commit, tests (3 re-runs), eval output, scans and mutation results into `reports/results.json`; `make_report.py` renders it and refuses stale/dirty input, never writes PASS when anything failed/skipped/survived, cites only commits and tags that exist and writes LF only. The earlier generator contained hand-written narrative (iteration counts, dispute text); that is gone.

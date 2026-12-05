@@ -135,6 +135,17 @@ class SOPIndex:
             )
         return cls(records)
 
+    def vocabulary(self) -> set[str]:
+        """Lower-case words used by the APPROVED SOPs (the classification vocabulary).
+
+        The tokenizer uses it so a patient surname that is also a classification word is only
+        tokenized when anchored to an honorific/label, keeping classification stable.
+        """
+        words: set[str] = set()
+        for rec in self.sops:
+            words.update(re.findall(r"[a-z]+(?:'[a-z]+)?", f"{rec.title} {rec.body}".lower()))
+        return words
+
     def search(self, query: str, top_k: int = 3) -> list[SOPRecord]:
         """Return top_k approved SOPs ranked by CARC match + BM25 score."""
         if not self.sops:

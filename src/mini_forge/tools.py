@@ -82,6 +82,13 @@ def get_tool_schemas() -> list[dict[str, Any]]:
     ]
 
 
+def _scope_of(field_type: str) -> str:
+    """Policy scope of a vault field type: name-part tokens share the patient_name scope."""
+    if field_type.startswith("patient_name_part"):
+        return "patient_name"
+    return field_type
+
+
 def _detokenize_string(
     text: str,
     correlation_id: str,
@@ -97,7 +104,7 @@ def _detokenize_string(
         if resolved is None:
             return f"[REDACTED:{tok_type_guess}]"
         field_type, value = resolved
-        if field_type in allowed_fields:
+        if _scope_of(field_type) in allowed_fields:
             return value
         return f"[REDACTED:{field_type.upper()}]"
 

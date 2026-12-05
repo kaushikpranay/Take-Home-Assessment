@@ -19,6 +19,8 @@ import json
 import os
 import pathlib
 import re
+import time
+import unicodedata
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any
@@ -54,17 +56,114 @@ class LLMProvider(ABC):
         """Execute one model turn and return ProviderResponse or compatible dict."""
 
 
-class BedrockConverseProvider(LLMProvider):
-    """Live LLM provider using AWS Bedrock Converse API via boto3."""
+class ProviderConfigError(Exception):
+    """Raised when a live provider is misconfigured (missing model id or region)."""
 
-    def __init__(self, model_id: str | None = None, region_name: str | None = None) -> None:
+
+class ProviderPermanentError(Exception):
+    """Non-retriable provider outcome (truncated output, content filtered, invalid history)."""
+
+
+def _nonblank(text: Any) -> bool:
+    return bool(str(text).strip())
+
+
+class BedrockConverseProvider(LLMProvider):
+    """Live LLM provider using the AWS Bedrock Converse API (boto3).
+
+    Inputs: optional ``model_id`` / ``region_name`` (else ``BEDROCK_MODEL_ID`` / ``AWS_REGION``),
+    and an optional pre-built ``client`` (tests inject a fake; production builds a boto3 client).
+    Failure behaviour: raises ``ProviderConfigError`` immediately when the model id or region is
+    missing (no hard-coded default model, which could be retired); raises
+    ``ProviderPermanentError`` for truncated/filtered output or an invalid tool-call history.
+    """
+
+    def __init__(
+        self,
+        model_id: str | None = None,
+        region_name: str | None = None,
+        client: Any = None,
+    ) -> None:
+        model = (model_id or os.environ.get("BEDROCK_MODEL_ID") or "").strip()
+        if not model:
+            raise ProviderConfigError(
+                "BEDROCK_MODEL_ID is not set. Set it in .env to a model id or inference profile "
+                "you have access to (live mode requires an explicit model)."
+            )
+        self.model_name = model
+        if client is not None:
+            self._client = client
+            return
+        region = (
+            region_name or os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or ""
+        ).strip()
+        if not region:
+            raise ProviderConfigError("AWS_REGION is not set. Set it in .env for live mode.")
         import boto3  # Sole authorized SDK import site
 
-        self.model_name = model_id or os.environ.get(
-            "BEDROCK_MODEL_ID", "anthropic.claude-3-5-sonnet-20241022-v2:0"
-        )
-        region = region_name or os.environ.get("AWS_REGION", "us-east-1")
         self._client = boto3.client("bedrock-runtime", region_name=region)
+
+    @staticmethod
+    def build_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Convert gateway messages to strictly alternating Converse messages.
+
+        Consecutive tool results of one assistant turn are merged into ONE user message; blank
+        text blocks are never emitted; toolUse/toolResult ids must pair up.
+        """
+        out: list[dict[str, Any]] = []
+
+        def push(role: str, blocks: list[dict[str, Any]]) -> None:
+            if not blocks:
+                return
+            if out and out[-1]["role"] == role:
+                out[-1]["content"].extend(blocks)
+            else:
+                out.append({"role": role, "content": list(blocks)})
+
+        for msg in messages:
+            role = msg.get("role", "user")
+            if role == "tool":
+                text = str(msg.get("content", ""))
+                push("user", [{
+                    "toolResult": {
+                        "toolUseId": str(msg.get("tool_call_id", "")),
+                        "content": [{"text": text if _nonblank(text) else "(empty result)"}],
+                    }
+                }])
+            elif role == "assistant":
+                blocks: list[dict[str, Any]] = []
+                if _nonblank(msg.get("content") or ""):
+                    blocks.append({"text": str(msg["content"])})
+                for tc in msg.get("tool_calls") or []:
+                    blocks.append({
+                        "toolUse": {
+                            "toolUseId": str(tc["id"]),
+                            "name": str(tc["name"]),
+                            "input": tc.get("arguments", {}) or {},
+                        }
+                    })
+                push("assistant", blocks)
+            else:
+                text = str(msg.get("content", ""))
+                push("user", [{"text": text}] if _nonblank(text) else [])
+
+        if out and out[0]["role"] != "user":
+            raise ProviderPermanentError("Converse history must start with a user message")
+
+        # Pairing: every toolUse id needs a toolResult id in the next user message.
+        for i, m in enumerate(out):
+            used = [b["toolUse"]["toolUseId"] for b in m["content"] if "toolUse" in b]
+            if not used:
+                continue
+            nxt = out[i + 1] if i + 1 < len(out) else None
+            got = (
+                {b["toolResult"]["toolUseId"] for b in nxt["content"] if "toolResult" in b}
+                if nxt and nxt["role"] == "user"
+                else set()
+            )
+            if i + 1 < len(out) and not set(used) <= got:
+                raise ProviderPermanentError("toolUse ids without matching toolResult ids")
+        return out
 
     def generate(
         self,
@@ -72,38 +171,10 @@ class BedrockConverseProvider(LLMProvider):
         messages: list[dict[str, Any]],
         tools: list[dict[str, Any]],
     ) -> ProviderResponse:
-        bedrock_messages: list[dict[str, Any]] = []
-        for msg in messages:
-            role = msg.get("role", "user")
-            if role == "tool":
-                bedrock_messages.append({
-                    "role": "user",
-                    "content": [{
-                        "toolResult": {
-                            "toolUseId": str(msg.get("tool_call_id", "tool-1")),
-                            "content": [{"text": str(msg.get("content", ""))}],
-                        }
-                    }],
-                })
-            elif role == "assistant":
-                blocks: list[dict[str, Any]] = []
-                if msg.get("content"):
-                    blocks.append({"text": str(msg["content"])})
-                for tc in msg.get("tool_calls") or []:
-                    blocks.append({
-                        "toolUse": {
-                            "toolUseId": str(tc["id"]),
-                            "name": str(tc["name"]),
-                            "input": tc.get("arguments", {}),
-                        }
-                    })
-                bedrock_messages.append({"role": "assistant", "content": blocks or [{"text": ""}]})
-            else:
-                bedrock_messages.append({
-                    "role": "user",
-                    "content": [{"text": str(msg.get("content", ""))}],
-                })
-
+        bedrock_messages = self.build_messages(messages)
+        has_tool_blocks = any(
+            "toolUse" in b or "toolResult" in b for m in bedrock_messages for b in m["content"]
+        )
         tool_specs = [
             {
                 "toolSpec": {
@@ -114,10 +185,12 @@ class BedrockConverseProvider(LLMProvider):
             }
             for t in tools
         ]
+        if has_tool_blocks and not tool_specs:
+            raise ProviderPermanentError("toolConfig is required when the history contains tool blocks")
 
         kwargs: dict[str, Any] = {
             "modelId": self.model_name,
-            "system": [{"text": system_prompt}],
+            "system": [{"text": system_prompt}] if _nonblank(system_prompt) else [],
             "messages": bedrock_messages,
             "inferenceConfig": {"maxTokens": 1024, "temperature": 0.0},
         }
@@ -125,6 +198,9 @@ class BedrockConverseProvider(LLMProvider):
             kwargs["toolConfig"] = {"tools": tool_specs}
 
         resp = self._client.converse(**kwargs)
+        stop = str(resp.get("stopReason", ""))
+        if stop in ("max_tokens", "content_filtered", "guardrail_intervened"):
+            raise ProviderPermanentError(f"Model stopped without a usable answer (stopReason={stop})")
         output_msg = resp.get("output", {}).get("message", {})
         text_parts: list[str] = []
         tool_calls: list[dict[str, Any]] = []
@@ -175,6 +251,21 @@ def _norm_ws(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+_LETTER_BLOCK_RE = re.compile(r"<DENIAL_LETTER_DATA>(.*?)</DENIAL_LETTER_DATA>", re.DOTALL)
+
+
+def _fold_text(text: str) -> str:
+    """Length-preserving accent/apostrophe fold used for whole-word name-part matching."""
+    out: list[str] = []
+    for ch in text:
+        if ch in "\u2019\u2018\u02bc":
+            out.append("'")
+            continue
+        d = unicodedata.normalize("NFD", ch)
+        out.append(d[0] if d and d[0].isascii() and d[0].isalpha() else ch)
+    return "".join(out)
+
+
 def _expand_phi_variants(field_type: str, value: str) -> list[str]:
     variants = [value]
     if field_type == "patient_name":
@@ -202,6 +293,8 @@ class ModelGateway:
     """Single authorized gateway for all model calls, budget checks, and PHI defence-in-depth."""
 
     MAX_RETRIES = 3
+    # Seconds * attempt to wait after a throttling error (override via env for tests).
+    backoff_seconds = float(os.environ.get("MINI_FORGE_RETRY_BACKOFF_SECONDS", "0.5"))
 
     def __init__(
         self,
@@ -246,8 +339,28 @@ class ModelGateway:
                 ensure_ascii=False,
             )
         )
+        # Name parts are matched as whole words, only inside the letter data block of user
+        # messages (the only channel real PHI could travel on). SOP text returned by tools, the
+        # instruction wrapper and the model's own words cannot trigger a false block.
+        letter_chunks: list[str] = []
+        for m in messages:
+            if m.get("role") != "user":
+                continue
+            content = str(m.get("content", ""))
+            blocks = _LETTER_BLOCK_RE.findall(content)
+            letter_chunks.extend(blocks if blocks else [content])
+        letter_side = _fold_text("\n".join(letter_chunks)).lower()
         leaked_fields: list[str] = []
         for field_type, _tok, value in entries:
+            if field_type.startswith("patient_name_part"):
+                fpart = re.escape(_fold_text(value).lower())
+                if field_type.endswith("_anchored"):
+                    pat = rf"(?<!\w)(?:mr|mrs|ms|miss|mx|dr|patient|member|subscriber|insured)\.?\s+{fpart}(?!\w)"
+                else:
+                    pat = rf"(?<!\w){fpart}(?!\w)"
+                if re.search(pat, letter_side) and "patient_name" not in leaked_fields:
+                    leaked_fields.append("patient_name")
+                continue
             for variant in _expand_phi_variants(field_type, value):
                 nv = _norm_ws(variant)
                 if nv and nv in serialized:
@@ -422,9 +535,11 @@ class ModelGateway:
                 )
             except Exception as exc:
                 last_err = f"{type(exc).__name__}: {exc}"
-                if isinstance(exc, (ValueError, TypeError, KeyError)):
-                    # Non-transient programming/data error; fail fast without useless retries
+                if isinstance(exc, (ValueError, TypeError, KeyError, ProviderPermanentError)):
+                    # Non-transient programming/data/model error; fail fast without useless retries
                     break
+                if "throttl" in f"{type(exc).__name__} {exc}".lower():
+                    time.sleep(self.backoff_seconds * _attempt)
 
         self.audit.log(
             "error",

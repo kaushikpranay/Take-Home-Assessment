@@ -44,6 +44,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--decisions", default="logs/decisions.jsonl")
     parser.add_argument("--audit", default="logs/audit.jsonl")
     parser.add_argument("--model-requests", default="logs/model_requests.jsonl")
+    parser.add_argument("--documents", default="documents", help="Letters dir (name-part leak scan)")
+    parser.add_argument("--sops-dir", default="sops", help="SOP dir (name-part leak scan vocabulary)")
     parser.add_argument("--json-out", default=None)
     args = parser.parse_args(argv)
 
@@ -53,7 +55,14 @@ def main(argv: list[str] | None = None) -> int:
     requests_path = pathlib.Path(args.model_requests)
 
     try:
-        leak_count, leak_findings = scan_model_requests(requests_path, labels_path)
+        scan_warnings: list[str] = []
+        leak_count, leak_findings = scan_model_requests(
+            requests_path,
+            labels_path,
+            documents_dir=args.documents,
+            sops_dir=args.sops_dir,
+            coverage_warnings=scan_warnings,
+        )
         labels_raw = json.loads(labels_path.read_text(encoding="utf-8"))
         decisions = _read_jsonl(decisions_path, "decisions")
         audit_events = _read_jsonl(audit_path, "audit") if audit_path.exists() else []
@@ -143,6 +152,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Policy denials: {policy_denials}")
     print(f"Total cost (USD): ${total_cost:.6f}")
     print(f"PHI leak count: {leak_count}")
+    part_leaks = sum(1 for lf in leak_findings if lf["field"] == "patient_name_part")
+    print(f"  (of which patient-name-part leaks: {part_leaks})")
+    for w in scan_warnings:
+        print(f"WARNING: {w}")
 
     if mismatches:
         print("\nMismatches:")
