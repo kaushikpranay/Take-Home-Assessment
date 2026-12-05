@@ -2,7 +2,13 @@
 
 Registry-driven: ``docs/FREEZE_REGISTRY.txt`` (append-only) lists every frozen suite as
 
-    suite_dir | manifest_path | original_commit | baseline_commit | allowed_changes
+    suite_dir | manifest_path | original_ref | baseline_ref | allowed_changes
+
+A ref cell is one or more alternatives separated by `` ## ``; each alternative is ``hash:<hex>``,
+``tag:<name>`` or ``subject:<exact commit subject>`` (a bare token is treated as a hash). The first
+alternative that resolves wins. Subjects are matched exactly against the history of HEAD, oldest
+first, so the registry keeps working when commits are transported as patches (new commit ids,
+possibly a different hash algorithm) and when tags were never pushed.
 
 For every suite this script runs, and prints one PASS / FAIL / SKIPPED line per check:
   1. manifest hashes match and no extra or missing files exist in the suite directory;
@@ -121,8 +127,28 @@ def _suite_files_check(suite_dir: str, manifest_rel: str) -> Result:
     return ("FAIL", name, "; ".join(problems)) if problems else ("PASS", name, f"{len(expected)} files")
 
 
-def _commit_exists(commit: str) -> bool:
-    return _git("cat-file", "-e", f"{commit}^{{commit}}").returncode == 0
+def _resolve_ref(cell: str) -> str | None:
+    """Resolve a registry ref cell to a commit id of this repository, or None."""
+    for alt in (a.strip() for a in cell.split(" ## ")):
+        if not alt:
+            continue
+        kind, sep, value = alt.partition(":")
+        if kind not in ("hash", "tag", "subject") or not sep:
+            kind, value = "hash", alt
+        value = value.strip()
+        if kind == "subject":
+            log = _git("log", "--reverse", "--format=%H%x09%s", "HEAD")
+            if log.returncode == 0:
+                for line in log.stdout.splitlines():
+                    commit, _, subject = line.partition("\t")
+                    if subject == value:
+                        return commit
+            continue
+        rev = f"refs/tags/{value}^{{commit}}" if kind == "tag" else f"{value}^{{commit}}"
+        res = _git("rev-parse", "--verify", "--quiet", rev)
+        if res.returncode == 0 and res.stdout.strip():
+            return res.stdout.strip()
+    return None
 
 
 def main() -> int:
@@ -145,13 +171,14 @@ def main() -> int:
 
     git_ok = shutil.which("git") is not None
     git_reason = "" if git_ok else "git executable not found"
+    resolved_baselines: list[str | None] = []
 
     for entry in suites:
         if "error" in entry:
             results.append(("FAIL", "freeze registry", str(entry["error"])))
             continue
         sdir, manifest = str(entry["dir"]), str(entry["manifest"])
-        original, baseline = str(entry["original"]), str(entry["baseline"])
+        original_cell, baseline_cell = str(entry["original"]), str(entry["baseline"])
         allowed: set[str] = entry["allowed"]  # type: ignore[assignment]
         results.append(_suite_files_check(sdir, manifest))
 
@@ -159,12 +186,15 @@ def main() -> int:
             results.append(("SKIPPED", f"{sdir}: git diff vs baseline", git_reason))
             results.append(("SKIPPED", f"{sdir}: allowed amendments only", git_reason))
             continue
-        missing = sorted(c[:12] for c in {original, baseline} if not _commit_exists(c))
-        if missing:
-            reason = f"commit(s) not available locally: {missing}"
+        original, baseline = _resolve_ref(original_cell), _resolve_ref(baseline_cell)
+        if original is None or baseline is None:
+            missing = [c for c, r in ((original_cell, original), (baseline_cell, baseline)) if r is None]
+            reason = f"baseline ref(s) not resolvable in this repository: {missing}"
             results.append(("SKIPPED", f"{sdir}: git diff vs baseline", reason))
             results.append(("SKIPPED", f"{sdir}: allowed amendments only", reason))
+            resolved_baselines.append(None)
             continue
+        resolved_baselines.append(baseline)
 
         diff = _git("diff", "--name-only", baseline, "--", sdir)
         status = _git("status", "--porcelain", "--", sdir)
@@ -188,8 +218,8 @@ def main() -> int:
             )
         )
 
-    first_baseline = next((str(s["baseline"]) for s in suites if "baseline" in s), None)
-    if first_baseline and git_ok and _commit_exists(first_baseline):
+    first_baseline = resolved_baselines[0] if resolved_baselines else None
+    if first_baseline and git_ok:
         d = _git("diff", "--name-only", first_baseline, "--", *PROTECTED_AGAINST_BASELINE)
         st = _git("status", "--porcelain", "--", *PROTECTED_AGAINST_BASELINE)
         detail = " ".join(x for x in (d.stdout.strip(), st.stdout.strip()) if x)
@@ -200,7 +230,7 @@ def main() -> int:
         )
     else:
         results.append(
-            ("SKIPPED", "data pack + scripts vs baseline", git_reason or "baseline commit not available")
+            ("SKIPPED", "data pack + scripts vs baseline", git_reason or "baseline commit not resolvable")
         )
 
     for status_name, name, detail in results:

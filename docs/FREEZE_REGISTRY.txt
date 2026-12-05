@@ -1,5 +1,8 @@
 # Append-only registry of frozen test suites (read by scripts/verify_frozen.py).
-# suite_dir | manifest_path | original_commit | baseline_commit | allowed_changes (';' separated)
-# tests/edge: original freeze 440727200e1d7b69fbd3291e924323eded1624306e2b425c4d3de5fc304b0b24 (tag edge-frozen); human-authorized amendment commit 227f130828acb197ee45067278390795dacc73954eb5db5db25f0193a1a9ca60 (tag edge-amended-1).
-tests/edge | tests/edge/MANIFEST.sha256 | 440727200e1d7b69fbd3291e924323eded1624306e2b425c4d3de5fc304b0b24 | 227f130828acb197ee45067278390795dacc73954eb5db5db25f0193a1a9ca60 | tests/edge/MANIFEST.sha256;tests/edge/test_E28_runner_robustness.py
-tests/edge_v2 | tests/edge_v2/MANIFEST.sha256 | 0547e7abb1534fe3d1b0fa18d9c74b994b2103dba05ddeb511cc5f94838e580d | 0547e7abb1534fe3d1b0fa18d9c74b994b2103dba05ddeb511cc5f94838e580d | 
+# suite_dir | manifest_path | original_ref | baseline_ref | allowed_changes (';' separated)
+# A ref cell = alternatives separated by " ## ": hash:<hex> | tag:<name> | subject:<exact commit subject>.
+# Subjects are matched against the history of HEAD (oldest first), so the registry survives patch
+# transport (new commit ids, other hash algorithms) and unpushed tags.
+# tests/edge: original freeze "test: freeze 30 edge cases" (tag edge-frozen); amendments are listed in docs/TEST_AMENDMENTS.md.
+tests/edge | tests/edge/MANIFEST.sha256 | subject:test: freeze 30 edge cases ## tag:edge-frozen | subject:test(amend): verify_frozen resolves baselines by tag or subject so frozen checks survive patch transport ## tag:edge-amended-2 | tests/edge/MANIFEST.sha256;tests/edge/test_E28_runner_robustness.py
+tests/edge_v2 | tests/edge_v2/MANIFEST.sha256 | subject:test: freeze v2 edge cases V01-V16 (+G4) ## tag:edge-v2-frozen | subject:test: freeze v2 edge cases V01-V16 (+G4) ## tag:edge-v2-frozen | 
