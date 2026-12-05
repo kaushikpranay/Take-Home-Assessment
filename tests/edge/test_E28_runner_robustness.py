@@ -31,7 +31,7 @@ def test_E28_runner_robustness(tmp_path: pathlib.Path) -> None:
     (ws_enc["documents"] / "DOC-BOM.txt").write_bytes(bom_crlf)
 
     latin1_doc = doc1.replace("Northstar Health Plan", "Santé Health Plan").replace("TEST-CLM-2601", "TEST-CLM-9901")
-    (ws_enc["documents"] / "DOC-LATIN1.txt").write_bytes(latin1_doc.encode("latin-1"))
+    (ws_enc["documents"] / "DOC-LATIN1.txt").write_bytes(latin1_doc.replace("\u2013", "-").encode("latin-1"))
 
     res_enc = run_cli(ws_enc["documents"], ws_enc["outbox"], ws_enc["logs"], ws_enc["vault_db"], ws_enc["config"], ws_enc["sops"])
     assert res_enc.returncode == 0, res_enc.stderr
