@@ -111,7 +111,8 @@ def load_pricing_config(path: pathlib.Path) -> PricingConfig:
     """Load token pricing from pricing.yaml (falling back to zero mock pricing if absent)."""
     if not path.exists():
         zero = ModelPrice(0.0, 0.0)
-        return PricingConfig(default=zero, models={"mock": zero})
+        # Conservative non-zero default so a missing file can never make live calls look free.
+        return PricingConfig(default=ModelPrice(3.0, 15.0), models={"mock": zero})
 
     raw = _load_yaml_dict(path, "pricing.yaml")
     def_raw = raw.get("default", {})

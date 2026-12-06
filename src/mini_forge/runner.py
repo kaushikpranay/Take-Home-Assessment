@@ -26,7 +26,13 @@ from dotenv import load_dotenv
 from mini_forge.agent import execute_flag_fallback, run_letter_agent
 from mini_forge.audit import AuditLogger
 from mini_forge.config import ConfigError, load_agents_config, load_pricing_config
-from mini_forge.gateway import BedrockConverseProvider, LLMProvider, ModelGateway, load_provider_from_spec
+from mini_forge.gateway import (
+    BedrockConverseProvider,
+    LLMProvider,
+    ModelGateway,
+    ProviderConfigError,
+    load_provider_from_spec,
+)
 from mini_forge.policy import PolicyEngine, PolicyError
 from mini_forge.providers import MockDenialProvider
 from mini_forge.sop_index import SOPIndex
@@ -147,6 +153,9 @@ def run_batch(argv: list[str] | None = None) -> int:
 
     try:
         provider = _select_provider(mode, args.provider)
+    except ProviderConfigError as exc:
+        print(f"Live mode configuration error: {exc}", file=sys.stderr)
+        return 2
     except Exception as exc:
         print(f"Provider load error: {exc}", file=sys.stderr)
         return 2
@@ -166,6 +175,12 @@ def run_batch(argv: list[str] | None = None) -> int:
         out_dir=out_dir,
     )
 
+    known_tool_names = sorted(
+        {r.tool for r in policy_engine.rules} | set(agent_cfg.allowed_tools)
+    )
+
+    sop_vocab = sop_index.vocabulary()
+
     letter_files = sorted(p for p in input_dir.iterdir() if p.is_file() and p.suffix.lower() == ".txt")
     if not letter_files:
         print(f"No .txt denial letters found in {input_dir}; nothing to process.")
@@ -181,7 +196,13 @@ def run_batch(argv: list[str] | None = None) -> int:
         tok_res = TokenizationResult(tokenized_text="")
         try:
             raw_text = _read_letter_text(letter_path)
-            tok_res = tokenize_letter(raw_text, correlation_id, vault)
+            tok_res = tokenize_letter(
+                raw_text,
+                correlation_id,
+                vault,
+                tool_names=known_tool_names,
+                benign_words=sop_vocab,
+            )
             audit.log(
                 "tokenize",
                 correlation_id,

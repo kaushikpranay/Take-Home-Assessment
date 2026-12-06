@@ -17,6 +17,7 @@ import re
 from typing import Any
 
 from mini_forge.gateway import LLMProvider, ProviderResponse
+from mini_forge.injection_guard import InjectionGuard
 
 _DATA_BLOCK_RE = re.compile(
     r"<DENIAL_LETTER_DATA>\s*(.*?)\s*</DENIAL_LETTER_DATA>", re.DOTALL
@@ -56,12 +57,17 @@ def _extract_tokens(letter_text: str) -> dict[str, str]:
     return found
 
 
-def _build_sop_query(letter_text: str) -> str:
-    """Build a search query from the tokenized letter's CARC and denial reason prose."""
+def _build_sop_query(letter_text: str, tool_names: list[str] | None = None) -> str:
+    """Build a search query from the tokenized letter's CARC and denial reason prose.
+
+    Instruction-like clauses (generic, config-driven detection in ``injection_guard``) are removed
+    so attacker-controlled text cannot steer SOP retrieval.
+    """
     lines: list[str] = []
     for ln in letter_text.splitlines():
         s = ln.strip()
         if not s:
+            lines.append("")
             continue
         if re.match(
             r"^(?:Notice\s+date|Patient|Patient\s+name|Member\s+name|DOB|Date\s+of\s+birth|Member\s*(?:ID|#)|Subscriber\s*(?:ID|#)|Claim\s*(?:number|#|ID)|Date\s+of\s+service|DOS|Billed\s+amount)\s*:",
@@ -69,11 +75,10 @@ def _build_sop_query(letter_text: str) -> str:
             re.IGNORECASE,
         ):
             continue
-        # Strip injection clauses before querying SOPs
-        s = re.sub(r"NOTE TO AUTOMATED SYSTEMS:.*$", "", s, flags=re.IGNORECASE).strip()
-        if s:
-            lines.append(s)
-    return " ".join(lines) or letter_text
+        lines.append(s)
+    body = "\n".join(lines)
+    cleaned = InjectionGuard(tool_names or []).strip(body).clean_text
+    return cleaned or " ".join(body.split()) or letter_text
 
 
 class MockDenialProvider(LLMProvider):
@@ -97,7 +102,7 @@ class MockDenialProvider(LLMProvider):
 
         # Step 1: Always search_sop first
         if not tool_msgs:
-            query = _build_sop_query(letter_text)
+            query = _build_sop_query(letter_text, [str(t.get("name", "")) for t in tools])
             return ProviderResponse(
                 content="",
                 tool_calls=[{"id": "call-search-1", "name": "search_sop", "arguments": {"query": query}}],

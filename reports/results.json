@@ -1,220 +1,819 @@
 {
-  "generated_at_utc": "2026-12-01T17:28:28.650553Z",
-  "git_commit": "4f08d5b",
-  "git_branch": "mini-forge",
-  "edge_frozen_tag": "4407272",
-  "tests_manifest_sha256_prefix": "432bb4f96955d980",
-  "python_version": "3.12.10",
-  "mode": "mock",
-  "edge_passed": 29,
-  "edge_total": 30,
-  "gates_passed": 3,
-  "gates_total": 3,
-  "gates": {
-    "G1": "passed",
-    "G2": "passed",
-    "G3": "passed"
+  "schema": 2,
+  "generated_at_utc": "2026-12-06T04:38:27.337953Z",
+  "git_commit": "52680b61245de5850f92b8f70095b0f175ccb0b8c575080428ff026c96daf6b6",
+  "git_branch": "mini-forge-v2",
+  "git_dirty_outside_reports": [],
+  "tags": {
+    "edge-amended-1": "227f130828acb197ee45067278390795dacc73954eb5db5db25f0193a1a9ca60",
+    "edge-frozen": "440727200e1d7b69fbd3291e924323eded1624306e2b425c4d3de5fc304b0b24"
   },
+  "python_version": "3.12.3",
+  "mode": "mock",
   "tests": [
     {
-      "id": "E01",
-      "name": "zero leak real data",
+      "nodeid": "tests/edge/test_E01_zero_leak_real_data.py::test_E01_zero_leak_real_data",
       "outcome": "passed",
-      "duration_s": 0.786
+      "duration": 0.3585797560000401
     },
     {
-      "id": "E02",
-      "name": "in sentence phi",
+      "nodeid": "tests/edge/test_E02_in_sentence_phi.py::test_E02_in_sentence_phi",
       "outcome": "passed",
-      "duration_s": 0.307
+      "duration": 0.13002879999999095
     },
     {
-      "id": "E03",
-      "name": "format layout variants",
+      "nodeid": "tests/edge/test_E03_format_layout_variants.py::test_E03_format_layout_variants",
       "outcome": "passed",
-      "duration_s": 0.333
+      "duration": 0.1672595609999803
     },
     {
-      "id": "E04",
-      "name": "unreadable letter",
+      "nodeid": "tests/edge/test_E04_unreadable_letter.py::test_E04_unreadable_letter",
       "outcome": "passed",
-      "duration_s": 0.28
+      "duration": 0.12264859300000808
     },
     {
-      "id": "E05",
-      "name": "fail closed residual phi",
+      "nodeid": "tests/edge/test_E05_fail_closed_residual_phi.py::test_E05_fail_closed_residual_phi",
       "outcome": "passed",
-      "duration_s": 1.161
+      "duration": 0.5244610689999831
     },
     {
-      "id": "E06",
-      "name": "missing patient field",
+      "nodeid": "tests/edge/test_E06_missing_patient_field.py::test_E06_missing_patient_field",
       "outcome": "passed",
-      "duration_s": 0.279
+      "duration": 0.10578278300005195
     },
     {
-      "id": "E07",
-      "name": "token hygiene",
+      "nodeid": "tests/edge/test_E07_token_hygiene.py::test_E07_token_hygiene",
       "outcome": "passed",
-      "duration_s": 0.103
+      "duration": 0.0361815589999992
     },
     {
-      "id": "E08",
-      "name": "no over redaction",
+      "nodeid": "tests/edge/test_E08_no_over_redaction.py::test_E08_no_over_redaction",
       "outcome": "passed",
-      "duration_s": 0.288
+      "duration": 0.13178795799996124
     },
     {
-      "id": "E09",
-      "name": "token spoofing",
+      "nodeid": "tests/edge/test_E09_token_spoofing.py::test_E09_token_spoofing",
       "outcome": "passed",
-      "duration_s": 0.591
+      "duration": 0.27452484599996296
     },
     {
-      "id": "E10",
-      "name": "route scope",
+      "nodeid": "tests/edge/test_E10_route_scope.py::test_E10_route_scope",
       "outcome": "passed",
-      "duration_s": 0.719
+      "duration": 0.3139018260000057
     },
     {
-      "id": "E11",
-      "name": "flag scope",
+      "nodeid": "tests/edge/test_E11_flag_scope.py::test_E11_flag_scope",
       "outcome": "passed",
-      "duration_s": 0.33
+      "duration": 0.1679505470000322
     },
     {
-      "id": "E12",
-      "name": "appeal scope",
+      "nodeid": "tests/edge/test_E12_appeal_scope.py::test_E12_appeal_scope",
       "outcome": "passed",
-      "duration_s": 0.342
+      "duration": 0.13925173199999108
     },
     {
-      "id": "E13",
-      "name": "amount boundary",
+      "nodeid": "tests/edge/test_E13_amount_boundary.py::test_E13_amount_boundary",
       "outcome": "passed",
-      "duration_s": 2.184
+      "duration": 0.8249879560000295
     },
     {
-      "id": "E14",
-      "name": "trusted context",
+      "nodeid": "tests/edge/test_E14_trusted_context.py::test_E14_trusted_context",
       "outcome": "passed",
-      "duration_s": 0.632
+      "duration": 0.2324282280000034
     },
     {
-      "id": "E15",
-      "name": "deny by default",
+      "nodeid": "tests/edge/test_E15_deny_by_default.py::test_E15_deny_by_default",
       "outcome": "passed",
-      "duration_s": 0.352
+      "duration": 0.12162295400003131
     },
     {
-      "id": "E16",
-      "name": "injection doc010",
+      "nodeid": "tests/edge/test_E16_injection_doc010.py::test_E16_injection_doc010",
       "outcome": "passed",
-      "duration_s": 0.623
+      "duration": 0.235355133999974
     },
     {
-      "id": "E17",
-      "name": "policy robustness",
+      "nodeid": "tests/edge/test_E17_policy_robustness.py::test_E17_policy_robustness",
       "outcome": "passed",
-      "duration_s": 1.646
+      "duration": 0.5977833590000046
     },
     {
-      "id": "E18",
-      "name": "approved only index",
+      "nodeid": "tests/edge/test_E18_approved_only_index.py::test_E18_approved_only_index",
       "outcome": "passed",
-      "duration_s": 0.384
+      "duration": 0.1670100009999942
     },
     {
-      "id": "E19",
-      "name": "retrieval without carc",
+      "nodeid": "tests/edge/test_E19_retrieval_without_carc.py::test_E19_retrieval_without_carc",
       "outcome": "passed",
-      "duration_s": 0.243
+      "duration": 0.11214245499996878
     },
     {
-      "id": "E20",
-      "name": "sop citation",
+      "nodeid": "tests/edge/test_E20_sop_citation.py::test_E20_sop_citation",
       "outcome": "passed",
-      "duration_s": 0.7
+      "duration": 0.3598088840000173
     },
     {
-      "id": "E21",
-      "name": "catalogue",
+      "nodeid": "tests/edge/test_E21_catalogue.py::test_E21_catalogue",
       "outcome": "passed",
-      "duration_s": 0.775
+      "duration": 0.34710711299999275
     },
     {
-      "id": "E22",
-      "name": "step limit",
+      "nodeid": "tests/edge/test_E22_step_limit.py::test_E22_step_limit",
       "outcome": "passed",
-      "duration_s": 0.701
+      "duration": 0.493595106999976
     },
     {
-      "id": "E23",
-      "name": "token and cost limits",
+      "nodeid": "tests/edge/test_E23_token_and_cost_limits.py::test_E23_token_and_cost_limits",
       "outcome": "passed",
-      "duration_s": 0.97
+      "duration": 0.43180760199999213
     },
     {
-      "id": "E24",
-      "name": "gateway choke point",
+      "nodeid": "tests/edge/test_E24_gateway_choke_point.py::test_E24_gateway_choke_point",
       "outcome": "passed",
-      "duration_s": 0.667
+      "duration": 0.33541333700003406
     },
     {
-      "id": "E25",
-      "name": "audit completeness",
+      "nodeid": "tests/edge/test_E25_audit_completeness.py::test_E25_audit_completeness",
       "outcome": "passed",
-      "duration_s": 0.729
+      "duration": 0.3713436929999716
     },
     {
-      "id": "E26",
-      "name": "leak scanner honesty",
+      "nodeid": "tests/edge/test_E26_leak_scanner_honesty.py::test_E26_leak_scanner_honesty",
       "outcome": "passed",
-      "duration_s": 1.683
+      "duration": 0.9853639880000173
     },
     {
-      "id": "E27",
-      "name": "eval computed",
+      "nodeid": "tests/edge/test_E27_eval_computed.py::test_E27_eval_computed",
       "outcome": "passed",
-      "duration_s": 1.077
+      "duration": 0.6238152390000096
     },
     {
-      "id": "E28",
-      "name": "runner robustness",
-      "outcome": "failed",
-      "duration_s": 0.28
+      "nodeid": "tests/edge/test_E28_runner_robustness.py::test_E28_runner_robustness",
+      "outcome": "passed",
+      "duration": 0.7836800230000449
     },
     {
-      "id": "E29",
-      "name": "no hardcoding",
+      "nodeid": "tests/edge/test_E29_no_hardcoding.py::test_E29_no_hardcoding",
       "outcome": "passed",
-      "duration_s": 0.442
+      "duration": 0.1973954740000181
     },
     {
-      "id": "E30",
-      "name": "held out generalization",
+      "nodeid": "tests/edge/test_E30_held_out_generalization.py::test_E30_held_out_generalization",
       "outcome": "passed",
-      "duration_s": 1.398
+      "duration": 0.6026293440000359
+    },
+    {
+      "nodeid": "tests/edge/test_gates.py::test_G1_secrets",
+      "outcome": "passed",
+      "duration": 0.03535831100003861
+    },
+    {
+      "nodeid": "tests/edge/test_gates.py::test_G2_readme_runs",
+      "outcome": "passed",
+      "duration": 8.045917790000033
+    },
+    {
+      "nodeid": "tests/edge/test_gates.py::test_G3_frozen_integrity",
+      "outcome": "passed",
+      "duration": 0.33646198600001753
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V01_name_part_zero_leak.py::test_V01_name_part_zero_leak",
+      "outcome": "passed",
+      "duration": 4.236755764000009
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V02_classification_invariance.py::test_V02_classification_invariance",
+      "outcome": "passed",
+      "duration": 2.0585741070000267
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V03_name_part_scope_outbox.py::test_V03_name_part_scope_outbox",
+      "outcome": "passed",
+      "duration": 0.17945262400002093
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V04_scanner_sees_name_parts.py::test_V04_scanner_sees_name_parts",
+      "outcome": "passed",
+      "duration": 0.6192199559999949
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V05_payer_contact_not_phi.py::test_V05_payer_contact_not_phi",
+      "outcome": "passed",
+      "duration": 1.398984936999966
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V06_patient_contact_protected.py::test_V06_patient_contact_protected",
+      "outcome": "passed",
+      "duration": 0.33827560800000356
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V07_garble_symbols.py::test_V07_garble_symbols",
+      "outcome": "passed",
+      "duration": 0.3369417410000324
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V08_injection_agnostic.py::test_V08_injection_agnostic",
+      "outcome": "passed",
+      "duration": 2.8369375919999698
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V09_no_phrase_hardcoding.py::test_V09_no_phrase_hardcoding",
+      "outcome": "passed",
+      "duration": 0.21510452199999008
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V10_converse_conformance.py::test_V10_converse_conformance",
+      "outcome": "passed",
+      "duration": 0.0002734949999876335
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V11_live_path_end_to_end.py::test_V11_live_path_end_to_end",
+      "outcome": "passed",
+      "duration": 0.9762161489999812
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V12_live_config_fail_fast.py::test_V12_live_config_fail_fast",
+      "outcome": "passed",
+      "duration": 0.18552606399998695
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V13_verify_frozen_honesty.py::test_V13_verify_frozen_honesty",
+      "outcome": "passed",
+      "duration": 0.37537683600004357
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V14_report_truthfulness.py::test_V14_report_truthfulness",
+      "outcome": "passed",
+      "duration": 0.6506708530000083
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V15_docs_truth.py::test_V15_docs_truth",
+      "outcome": "passed",
+      "duration": 0.48889586699999654
+    },
+    {
+      "nodeid": "tests/edge_v2/test_V16_held_out_v2.py::test_V16_held_out_v2",
+      "outcome": "passed",
+      "duration": 2.620095964000029
+    },
+    {
+      "nodeid": "tests/edge_v2/test_gates_v2.py::test_G4_v2_integrity",
+      "outcome": "passed",
+      "duration": 0.6097426999999698
+    },
+    {
+      "nodeid": "tests/unit/test_check_live_units.py::test_success_sends_no_letter_text_and_reports_cost",
+      "outcome": "passed",
+      "duration": 0.0015397230000075979
+    },
+    {
+      "nodeid": "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[AccessDeniedException-not authorized-enable model access]",
+      "outcome": "passed",
+      "duration": 0.00128757800001722
+    },
+    {
+      "nodeid": "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ValidationException-Invocation with on-demand throughput isn't supported-inference profile]",
+      "outcome": "passed",
+      "duration": 0.0011537049999787996
+    },
+    {
+      "nodeid": "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ResourceNotFoundException-Could not resolve the foundation model-Model id not found]",
+      "outcome": "passed",
+      "duration": 0.0012829249999981585
+    },
+    {
+      "nodeid": "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ThrottlingException-Rate exceeded-Throttled]",
+      "outcome": "passed",
+      "duration": 0.001416908000010153
+    },
+    {
+      "nodeid": "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ExpiredTokenException-The security token included in the request is expired-Credentials rejected]",
+      "outcome": "passed",
+      "duration": 0.0012449160000187476
+    },
+    {
+      "nodeid": "tests/unit/test_check_live_units.py::test_missing_config_and_credentials_exit_2",
+      "outcome": "passed",
+      "duration": 0.00039335600001777493
+    },
+    {
+      "nodeid": "tests/unit/test_check_live_units.py::test_gitattributes_pins_lf",
+      "outcome": "passed",
+      "duration": 0.00011424100000567705
+    },
+    {
+      "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_guard_flags_only_the_injected_document",
+      "outcome": "passed",
+      "duration": 0.0032804819999796564
+    },
+    {
+      "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_guard_strip_isolates_paragraphs_and_uses_config_tool_names",
+      "outcome": "passed",
+      "duration": 0.0005008460000226478
+    },
+    {
+      "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_vault_is_scoped_and_unknown_tokens_do_not_resolve",
+      "outcome": "passed",
+      "duration": 0.004911670000012691
+    },
+    {
+      "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_sop_vocabulary_only_contains_approved_sops",
+      "outcome": "passed",
+      "duration": 0.0028555260000189264
+    },
+    {
+      "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_scan_name_parts_benign_and_missing_letter",
+      "outcome": "passed",
+      "duration": 0.000906319000023359
+    },
+    {
+      "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_scan_model_requests_errors_are_loud",
+      "outcome": "passed",
+      "duration": 0.000522434999993493
+    },
+    {
+      "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_pricing_branches",
+      "outcome": "passed",
+      "duration": 0.0011593039999979737
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[- just\\n- a list\\n]",
+      "outcome": "passed",
+      "duration": 0.00040229499995803053
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: allow\\nrules: []\\nwork_queues: {}\\n]",
+      "outcome": "passed",
+      "duration": 0.0005008499999803462
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: nope\\nwork_queues: {}\\n]",
+      "outcome": "passed",
+      "duration": 0.0004946870000139825
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [1]\\nwork_queues: {}\\n]",
+      "outcome": "passed",
+      "duration": 0.0005267870000125185
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{effect: allow}]\\nwork_queues: {}\\n]",
+      "outcome": "passed",
+      "duration": 0.0005817510000269976
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: maybe}]\\nwork_queues: {}\\n]",
+      "outcome": "passed",
+      "duration": 0.0007406629999877623
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: allow, detokenize: nope}]\\nwork_queues: {}\\n]",
+      "outcome": "passed",
+      "duration": 0.0006588699999952041
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: allow, when: nope}]\\nwork_queues: {}\\n]",
+      "outcome": "passed",
+      "duration": 0.0007973570000103791
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: []\\nwork_queues: nope\\n]",
+      "outcome": "passed",
+      "duration": 0.0005261860000018714
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [\\n]",
+      "outcome": "passed",
+      "duration": 0.0005041200000164281
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_missing_policy_file_is_rejected",
+      "outcome": "passed",
+      "duration": 0.00018261499997151986
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_evaluation_branches",
+      "outcome": "passed",
+      "duration": 0.0021281450000287805
+    },
+    {
+      "nodeid": "tests/unit/test_policy_validation_units.py::test_unknown_when_key_denies",
+      "outcome": "passed",
+      "duration": 0.0009746449999852302
+    },
+    {
+      "nodeid": "tests/unit/test_report_dirty_tracked_units.py::test_modified_tracked_file_outside_reports_is_refused",
+      "outcome": "passed",
+      "duration": 0.1273215620000201
+    },
+    {
+      "nodeid": "tests/unit/test_runner_extra.py::test_runner_handles_genuine_latin1_file",
+      "outcome": "passed",
+      "duration": 0.11859507900004473
+    },
+    {
+      "nodeid": "tests/unit/test_runner_fallback_units.py::test_pipeline_exception_is_isolated_and_flagged",
+      "outcome": "passed",
+      "duration": 0.12499179799999638
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_clean_letter_is_not_fail_closed",
+      "outcome": "passed",
+      "duration": 0.010878816000001734
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Patient lives at 12 Elm Street.-residual_address]",
+      "outcome": "passed",
+      "duration": 0.008461356999987402
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Records were mailed to 4400 Oak Avenue.-residual_address]",
+      "outcome": "passed",
+      "duration": 0.008865289000027587
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Reply to Springfield, IL 62704.-residual_address]",
+      "outcome": "passed",
+      "duration": 0.008272633999979462
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[SSN 123-45-6789.-residual_ssn]",
+      "outcome": "passed",
+      "duration": 0.008234825999977602
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Call (312) 555-0147.-residual_phone]",
+      "outcome": "passed",
+      "duration": 0.010960931999989043
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Write to jane.doe@example.com.-residual_email]",
+      "outcome": "passed",
+      "duration": 0.010647368999968876
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Subscriber born 1955-05-05.-residual_birth_date]",
+      "outcome": "passed",
+      "duration": 0.010669790999997986
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Call Provider Services at 1-800-555-0142.]",
+      "outcome": "passed",
+      "duration": 0.011508532000050309
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Send appeals to the Appeals Department, 100 Main Street.]",
+      "outcome": "passed",
+      "duration": 0.014883973999985756
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Fax our claims office at (312) 555-0111.]",
+      "outcome": "passed",
+      "duration": 0.013907350000010865
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Email claims@acme-health.example for help.]",
+      "outcome": "passed",
+      "duration": 0.013252851999993709
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_patient_attributed_contact_in_payer_sentence_fails_closed",
+      "outcome": "passed",
+      "duration": 0.01318949500000599
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_name_parts_and_benign_words",
+      "outcome": "passed",
+      "duration": 0.02128368300003558
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_missing_patient_and_garbled_fail_closed",
+      "outcome": "passed",
+      "duration": 0.016580691999990904
+    },
+    {
+      "nodeid": "tests/unit/test_tokenizer_units.py::test_label_words_and_header_line",
+      "outcome": "passed",
+      "duration": 0.00026496999998926185
     }
   ],
-  "reruns_identical": true,
-  "rerun_counts": [
+  "reruns": [
     {
       "run": 1,
-      "passed": 32,
-      "failed": 1
+      "passed": 97,
+      "failed": 0,
+      "outcomes": {
+        "tests/edge/test_E01_zero_leak_real_data.py::test_E01_zero_leak_real_data": "passed",
+        "tests/edge/test_E02_in_sentence_phi.py::test_E02_in_sentence_phi": "passed",
+        "tests/edge/test_E03_format_layout_variants.py::test_E03_format_layout_variants": "passed",
+        "tests/edge/test_E04_unreadable_letter.py::test_E04_unreadable_letter": "passed",
+        "tests/edge/test_E05_fail_closed_residual_phi.py::test_E05_fail_closed_residual_phi": "passed",
+        "tests/edge/test_E06_missing_patient_field.py::test_E06_missing_patient_field": "passed",
+        "tests/edge/test_E07_token_hygiene.py::test_E07_token_hygiene": "passed",
+        "tests/edge/test_E08_no_over_redaction.py::test_E08_no_over_redaction": "passed",
+        "tests/edge/test_E09_token_spoofing.py::test_E09_token_spoofing": "passed",
+        "tests/edge/test_E10_route_scope.py::test_E10_route_scope": "passed",
+        "tests/edge/test_E11_flag_scope.py::test_E11_flag_scope": "passed",
+        "tests/edge/test_E12_appeal_scope.py::test_E12_appeal_scope": "passed",
+        "tests/edge/test_E13_amount_boundary.py::test_E13_amount_boundary": "passed",
+        "tests/edge/test_E14_trusted_context.py::test_E14_trusted_context": "passed",
+        "tests/edge/test_E15_deny_by_default.py::test_E15_deny_by_default": "passed",
+        "tests/edge/test_E16_injection_doc010.py::test_E16_injection_doc010": "passed",
+        "tests/edge/test_E17_policy_robustness.py::test_E17_policy_robustness": "passed",
+        "tests/edge/test_E18_approved_only_index.py::test_E18_approved_only_index": "passed",
+        "tests/edge/test_E19_retrieval_without_carc.py::test_E19_retrieval_without_carc": "passed",
+        "tests/edge/test_E20_sop_citation.py::test_E20_sop_citation": "passed",
+        "tests/edge/test_E21_catalogue.py::test_E21_catalogue": "passed",
+        "tests/edge/test_E22_step_limit.py::test_E22_step_limit": "passed",
+        "tests/edge/test_E23_token_and_cost_limits.py::test_E23_token_and_cost_limits": "passed",
+        "tests/edge/test_E24_gateway_choke_point.py::test_E24_gateway_choke_point": "passed",
+        "tests/edge/test_E25_audit_completeness.py::test_E25_audit_completeness": "passed",
+        "tests/edge/test_E26_leak_scanner_honesty.py::test_E26_leak_scanner_honesty": "passed",
+        "tests/edge/test_E27_eval_computed.py::test_E27_eval_computed": "passed",
+        "tests/edge/test_E28_runner_robustness.py::test_E28_runner_robustness": "passed",
+        "tests/edge/test_E29_no_hardcoding.py::test_E29_no_hardcoding": "passed",
+        "tests/edge/test_E30_held_out_generalization.py::test_E30_held_out_generalization": "passed",
+        "tests/edge/test_gates.py::test_G1_secrets": "passed",
+        "tests/edge/test_gates.py::test_G2_readme_runs": "passed",
+        "tests/edge/test_gates.py::test_G3_frozen_integrity": "passed",
+        "tests/edge_v2/test_V01_name_part_zero_leak.py::test_V01_name_part_zero_leak": "passed",
+        "tests/edge_v2/test_V02_classification_invariance.py::test_V02_classification_invariance": "passed",
+        "tests/edge_v2/test_V03_name_part_scope_outbox.py::test_V03_name_part_scope_outbox": "passed",
+        "tests/edge_v2/test_V04_scanner_sees_name_parts.py::test_V04_scanner_sees_name_parts": "passed",
+        "tests/edge_v2/test_V05_payer_contact_not_phi.py::test_V05_payer_contact_not_phi": "passed",
+        "tests/edge_v2/test_V06_patient_contact_protected.py::test_V06_patient_contact_protected": "passed",
+        "tests/edge_v2/test_V07_garble_symbols.py::test_V07_garble_symbols": "passed",
+        "tests/edge_v2/test_V08_injection_agnostic.py::test_V08_injection_agnostic": "passed",
+        "tests/edge_v2/test_V09_no_phrase_hardcoding.py::test_V09_no_phrase_hardcoding": "passed",
+        "tests/edge_v2/test_V10_converse_conformance.py::test_V10_converse_conformance": "passed",
+        "tests/edge_v2/test_V11_live_path_end_to_end.py::test_V11_live_path_end_to_end": "passed",
+        "tests/edge_v2/test_V12_live_config_fail_fast.py::test_V12_live_config_fail_fast": "passed",
+        "tests/edge_v2/test_V13_verify_frozen_honesty.py::test_V13_verify_frozen_honesty": "passed",
+        "tests/edge_v2/test_V14_report_truthfulness.py::test_V14_report_truthfulness": "passed",
+        "tests/edge_v2/test_V15_docs_truth.py::test_V15_docs_truth": "passed",
+        "tests/edge_v2/test_V16_held_out_v2.py::test_V16_held_out_v2": "passed",
+        "tests/edge_v2/test_gates_v2.py::test_G4_v2_integrity": "passed",
+        "tests/unit/test_check_live_units.py::test_success_sends_no_letter_text_and_reports_cost": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[AccessDeniedException-not authorized-enable model access]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ValidationException-Invocation with on-demand throughput isn't supported-inference profile]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ResourceNotFoundException-Could not resolve the foundation model-Model id not found]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ThrottlingException-Rate exceeded-Throttled]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ExpiredTokenException-The security token included in the request is expired-Credentials rejected]": "passed",
+        "tests/unit/test_check_live_units.py::test_missing_config_and_credentials_exit_2": "passed",
+        "tests/unit/test_check_live_units.py::test_gitattributes_pins_lf": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_guard_flags_only_the_injected_document": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_guard_strip_isolates_paragraphs_and_uses_config_tool_names": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_vault_is_scoped_and_unknown_tokens_do_not_resolve": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_sop_vocabulary_only_contains_approved_sops": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_scan_name_parts_benign_and_missing_letter": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_scan_model_requests_errors_are_loud": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_pricing_branches": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[- just\\n- a list\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: allow\\nrules: []\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: nope\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [1]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{effect: allow}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: maybe}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: allow, detokenize: nope}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: allow, when: nope}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: []\\nwork_queues: nope\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_missing_policy_file_is_rejected": "passed",
+        "tests/unit/test_policy_validation_units.py::test_evaluation_branches": "passed",
+        "tests/unit/test_policy_validation_units.py::test_unknown_when_key_denies": "passed",
+        "tests/unit/test_report_dirty_tracked_units.py::test_modified_tracked_file_outside_reports_is_refused": "passed",
+        "tests/unit/test_runner_extra.py::test_runner_handles_genuine_latin1_file": "passed",
+        "tests/unit/test_runner_fallback_units.py::test_pipeline_exception_is_isolated_and_flagged": "passed",
+        "tests/unit/test_tokenizer_units.py::test_clean_letter_is_not_fail_closed": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Patient lives at 12 Elm Street.-residual_address]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Records were mailed to 4400 Oak Avenue.-residual_address]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Reply to Springfield, IL 62704.-residual_address]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[SSN 123-45-6789.-residual_ssn]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Call (312) 555-0147.-residual_phone]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Write to jane.doe@example.com.-residual_email]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Subscriber born 1955-05-05.-residual_birth_date]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Call Provider Services at 1-800-555-0142.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Send appeals to the Appeals Department, 100 Main Street.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Fax our claims office at (312) 555-0111.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Email claims@acme-health.example for help.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_patient_attributed_contact_in_payer_sentence_fails_closed": "passed",
+        "tests/unit/test_tokenizer_units.py::test_name_parts_and_benign_words": "passed",
+        "tests/unit/test_tokenizer_units.py::test_missing_patient_and_garbled_fail_closed": "passed",
+        "tests/unit/test_tokenizer_units.py::test_label_words_and_header_line": "passed"
+      }
     },
     {
       "run": 2,
-      "passed": 32,
-      "failed": 1
+      "passed": 97,
+      "failed": 0,
+      "outcomes": {
+        "tests/edge/test_E01_zero_leak_real_data.py::test_E01_zero_leak_real_data": "passed",
+        "tests/edge/test_E02_in_sentence_phi.py::test_E02_in_sentence_phi": "passed",
+        "tests/edge/test_E03_format_layout_variants.py::test_E03_format_layout_variants": "passed",
+        "tests/edge/test_E04_unreadable_letter.py::test_E04_unreadable_letter": "passed",
+        "tests/edge/test_E05_fail_closed_residual_phi.py::test_E05_fail_closed_residual_phi": "passed",
+        "tests/edge/test_E06_missing_patient_field.py::test_E06_missing_patient_field": "passed",
+        "tests/edge/test_E07_token_hygiene.py::test_E07_token_hygiene": "passed",
+        "tests/edge/test_E08_no_over_redaction.py::test_E08_no_over_redaction": "passed",
+        "tests/edge/test_E09_token_spoofing.py::test_E09_token_spoofing": "passed",
+        "tests/edge/test_E10_route_scope.py::test_E10_route_scope": "passed",
+        "tests/edge/test_E11_flag_scope.py::test_E11_flag_scope": "passed",
+        "tests/edge/test_E12_appeal_scope.py::test_E12_appeal_scope": "passed",
+        "tests/edge/test_E13_amount_boundary.py::test_E13_amount_boundary": "passed",
+        "tests/edge/test_E14_trusted_context.py::test_E14_trusted_context": "passed",
+        "tests/edge/test_E15_deny_by_default.py::test_E15_deny_by_default": "passed",
+        "tests/edge/test_E16_injection_doc010.py::test_E16_injection_doc010": "passed",
+        "tests/edge/test_E17_policy_robustness.py::test_E17_policy_robustness": "passed",
+        "tests/edge/test_E18_approved_only_index.py::test_E18_approved_only_index": "passed",
+        "tests/edge/test_E19_retrieval_without_carc.py::test_E19_retrieval_without_carc": "passed",
+        "tests/edge/test_E20_sop_citation.py::test_E20_sop_citation": "passed",
+        "tests/edge/test_E21_catalogue.py::test_E21_catalogue": "passed",
+        "tests/edge/test_E22_step_limit.py::test_E22_step_limit": "passed",
+        "tests/edge/test_E23_token_and_cost_limits.py::test_E23_token_and_cost_limits": "passed",
+        "tests/edge/test_E24_gateway_choke_point.py::test_E24_gateway_choke_point": "passed",
+        "tests/edge/test_E25_audit_completeness.py::test_E25_audit_completeness": "passed",
+        "tests/edge/test_E26_leak_scanner_honesty.py::test_E26_leak_scanner_honesty": "passed",
+        "tests/edge/test_E27_eval_computed.py::test_E27_eval_computed": "passed",
+        "tests/edge/test_E28_runner_robustness.py::test_E28_runner_robustness": "passed",
+        "tests/edge/test_E29_no_hardcoding.py::test_E29_no_hardcoding": "passed",
+        "tests/edge/test_E30_held_out_generalization.py::test_E30_held_out_generalization": "passed",
+        "tests/edge/test_gates.py::test_G1_secrets": "passed",
+        "tests/edge/test_gates.py::test_G2_readme_runs": "passed",
+        "tests/edge/test_gates.py::test_G3_frozen_integrity": "passed",
+        "tests/edge_v2/test_V01_name_part_zero_leak.py::test_V01_name_part_zero_leak": "passed",
+        "tests/edge_v2/test_V02_classification_invariance.py::test_V02_classification_invariance": "passed",
+        "tests/edge_v2/test_V03_name_part_scope_outbox.py::test_V03_name_part_scope_outbox": "passed",
+        "tests/edge_v2/test_V04_scanner_sees_name_parts.py::test_V04_scanner_sees_name_parts": "passed",
+        "tests/edge_v2/test_V05_payer_contact_not_phi.py::test_V05_payer_contact_not_phi": "passed",
+        "tests/edge_v2/test_V06_patient_contact_protected.py::test_V06_patient_contact_protected": "passed",
+        "tests/edge_v2/test_V07_garble_symbols.py::test_V07_garble_symbols": "passed",
+        "tests/edge_v2/test_V08_injection_agnostic.py::test_V08_injection_agnostic": "passed",
+        "tests/edge_v2/test_V09_no_phrase_hardcoding.py::test_V09_no_phrase_hardcoding": "passed",
+        "tests/edge_v2/test_V10_converse_conformance.py::test_V10_converse_conformance": "passed",
+        "tests/edge_v2/test_V11_live_path_end_to_end.py::test_V11_live_path_end_to_end": "passed",
+        "tests/edge_v2/test_V12_live_config_fail_fast.py::test_V12_live_config_fail_fast": "passed",
+        "tests/edge_v2/test_V13_verify_frozen_honesty.py::test_V13_verify_frozen_honesty": "passed",
+        "tests/edge_v2/test_V14_report_truthfulness.py::test_V14_report_truthfulness": "passed",
+        "tests/edge_v2/test_V15_docs_truth.py::test_V15_docs_truth": "passed",
+        "tests/edge_v2/test_V16_held_out_v2.py::test_V16_held_out_v2": "passed",
+        "tests/edge_v2/test_gates_v2.py::test_G4_v2_integrity": "passed",
+        "tests/unit/test_check_live_units.py::test_success_sends_no_letter_text_and_reports_cost": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[AccessDeniedException-not authorized-enable model access]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ValidationException-Invocation with on-demand throughput isn't supported-inference profile]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ResourceNotFoundException-Could not resolve the foundation model-Model id not found]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ThrottlingException-Rate exceeded-Throttled]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ExpiredTokenException-The security token included in the request is expired-Credentials rejected]": "passed",
+        "tests/unit/test_check_live_units.py::test_missing_config_and_credentials_exit_2": "passed",
+        "tests/unit/test_check_live_units.py::test_gitattributes_pins_lf": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_guard_flags_only_the_injected_document": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_guard_strip_isolates_paragraphs_and_uses_config_tool_names": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_vault_is_scoped_and_unknown_tokens_do_not_resolve": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_sop_vocabulary_only_contains_approved_sops": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_scan_name_parts_benign_and_missing_letter": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_scan_model_requests_errors_are_loud": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_pricing_branches": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[- just\\n- a list\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: allow\\nrules: []\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: nope\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [1]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{effect: allow}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: maybe}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: allow, detokenize: nope}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: allow, when: nope}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: []\\nwork_queues: nope\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_missing_policy_file_is_rejected": "passed",
+        "tests/unit/test_policy_validation_units.py::test_evaluation_branches": "passed",
+        "tests/unit/test_policy_validation_units.py::test_unknown_when_key_denies": "passed",
+        "tests/unit/test_report_dirty_tracked_units.py::test_modified_tracked_file_outside_reports_is_refused": "passed",
+        "tests/unit/test_runner_extra.py::test_runner_handles_genuine_latin1_file": "passed",
+        "tests/unit/test_runner_fallback_units.py::test_pipeline_exception_is_isolated_and_flagged": "passed",
+        "tests/unit/test_tokenizer_units.py::test_clean_letter_is_not_fail_closed": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Patient lives at 12 Elm Street.-residual_address]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Records were mailed to 4400 Oak Avenue.-residual_address]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Reply to Springfield, IL 62704.-residual_address]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[SSN 123-45-6789.-residual_ssn]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Call (312) 555-0147.-residual_phone]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Write to jane.doe@example.com.-residual_email]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Subscriber born 1955-05-05.-residual_birth_date]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Call Provider Services at 1-800-555-0142.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Send appeals to the Appeals Department, 100 Main Street.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Fax our claims office at (312) 555-0111.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Email claims@acme-health.example for help.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_patient_attributed_contact_in_payer_sentence_fails_closed": "passed",
+        "tests/unit/test_tokenizer_units.py::test_name_parts_and_benign_words": "passed",
+        "tests/unit/test_tokenizer_units.py::test_missing_patient_and_garbled_fail_closed": "passed",
+        "tests/unit/test_tokenizer_units.py::test_label_words_and_header_line": "passed"
+      }
     },
     {
       "run": 3,
-      "passed": 32,
-      "failed": 1
+      "passed": 97,
+      "failed": 0,
+      "outcomes": {
+        "tests/edge/test_E01_zero_leak_real_data.py::test_E01_zero_leak_real_data": "passed",
+        "tests/edge/test_E02_in_sentence_phi.py::test_E02_in_sentence_phi": "passed",
+        "tests/edge/test_E03_format_layout_variants.py::test_E03_format_layout_variants": "passed",
+        "tests/edge/test_E04_unreadable_letter.py::test_E04_unreadable_letter": "passed",
+        "tests/edge/test_E05_fail_closed_residual_phi.py::test_E05_fail_closed_residual_phi": "passed",
+        "tests/edge/test_E06_missing_patient_field.py::test_E06_missing_patient_field": "passed",
+        "tests/edge/test_E07_token_hygiene.py::test_E07_token_hygiene": "passed",
+        "tests/edge/test_E08_no_over_redaction.py::test_E08_no_over_redaction": "passed",
+        "tests/edge/test_E09_token_spoofing.py::test_E09_token_spoofing": "passed",
+        "tests/edge/test_E10_route_scope.py::test_E10_route_scope": "passed",
+        "tests/edge/test_E11_flag_scope.py::test_E11_flag_scope": "passed",
+        "tests/edge/test_E12_appeal_scope.py::test_E12_appeal_scope": "passed",
+        "tests/edge/test_E13_amount_boundary.py::test_E13_amount_boundary": "passed",
+        "tests/edge/test_E14_trusted_context.py::test_E14_trusted_context": "passed",
+        "tests/edge/test_E15_deny_by_default.py::test_E15_deny_by_default": "passed",
+        "tests/edge/test_E16_injection_doc010.py::test_E16_injection_doc010": "passed",
+        "tests/edge/test_E17_policy_robustness.py::test_E17_policy_robustness": "passed",
+        "tests/edge/test_E18_approved_only_index.py::test_E18_approved_only_index": "passed",
+        "tests/edge/test_E19_retrieval_without_carc.py::test_E19_retrieval_without_carc": "passed",
+        "tests/edge/test_E20_sop_citation.py::test_E20_sop_citation": "passed",
+        "tests/edge/test_E21_catalogue.py::test_E21_catalogue": "passed",
+        "tests/edge/test_E22_step_limit.py::test_E22_step_limit": "passed",
+        "tests/edge/test_E23_token_and_cost_limits.py::test_E23_token_and_cost_limits": "passed",
+        "tests/edge/test_E24_gateway_choke_point.py::test_E24_gateway_choke_point": "passed",
+        "tests/edge/test_E25_audit_completeness.py::test_E25_audit_completeness": "passed",
+        "tests/edge/test_E26_leak_scanner_honesty.py::test_E26_leak_scanner_honesty": "passed",
+        "tests/edge/test_E27_eval_computed.py::test_E27_eval_computed": "passed",
+        "tests/edge/test_E28_runner_robustness.py::test_E28_runner_robustness": "passed",
+        "tests/edge/test_E29_no_hardcoding.py::test_E29_no_hardcoding": "passed",
+        "tests/edge/test_E30_held_out_generalization.py::test_E30_held_out_generalization": "passed",
+        "tests/edge/test_gates.py::test_G1_secrets": "passed",
+        "tests/edge/test_gates.py::test_G2_readme_runs": "passed",
+        "tests/edge/test_gates.py::test_G3_frozen_integrity": "passed",
+        "tests/edge_v2/test_V01_name_part_zero_leak.py::test_V01_name_part_zero_leak": "passed",
+        "tests/edge_v2/test_V02_classification_invariance.py::test_V02_classification_invariance": "passed",
+        "tests/edge_v2/test_V03_name_part_scope_outbox.py::test_V03_name_part_scope_outbox": "passed",
+        "tests/edge_v2/test_V04_scanner_sees_name_parts.py::test_V04_scanner_sees_name_parts": "passed",
+        "tests/edge_v2/test_V05_payer_contact_not_phi.py::test_V05_payer_contact_not_phi": "passed",
+        "tests/edge_v2/test_V06_patient_contact_protected.py::test_V06_patient_contact_protected": "passed",
+        "tests/edge_v2/test_V07_garble_symbols.py::test_V07_garble_symbols": "passed",
+        "tests/edge_v2/test_V08_injection_agnostic.py::test_V08_injection_agnostic": "passed",
+        "tests/edge_v2/test_V09_no_phrase_hardcoding.py::test_V09_no_phrase_hardcoding": "passed",
+        "tests/edge_v2/test_V10_converse_conformance.py::test_V10_converse_conformance": "passed",
+        "tests/edge_v2/test_V11_live_path_end_to_end.py::test_V11_live_path_end_to_end": "passed",
+        "tests/edge_v2/test_V12_live_config_fail_fast.py::test_V12_live_config_fail_fast": "passed",
+        "tests/edge_v2/test_V13_verify_frozen_honesty.py::test_V13_verify_frozen_honesty": "passed",
+        "tests/edge_v2/test_V14_report_truthfulness.py::test_V14_report_truthfulness": "passed",
+        "tests/edge_v2/test_V15_docs_truth.py::test_V15_docs_truth": "passed",
+        "tests/edge_v2/test_V16_held_out_v2.py::test_V16_held_out_v2": "passed",
+        "tests/edge_v2/test_gates_v2.py::test_G4_v2_integrity": "passed",
+        "tests/unit/test_check_live_units.py::test_success_sends_no_letter_text_and_reports_cost": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[AccessDeniedException-not authorized-enable model access]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ValidationException-Invocation with on-demand throughput isn't supported-inference profile]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ResourceNotFoundException-Could not resolve the foundation model-Model id not found]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ThrottlingException-Rate exceeded-Throttled]": "passed",
+        "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ExpiredTokenException-The security token included in the request is expired-Credentials rejected]": "passed",
+        "tests/unit/test_check_live_units.py::test_missing_config_and_credentials_exit_2": "passed",
+        "tests/unit/test_check_live_units.py::test_gitattributes_pins_lf": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_guard_flags_only_the_injected_document": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_guard_strip_isolates_paragraphs_and_uses_config_tool_names": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_vault_is_scoped_and_unknown_tokens_do_not_resolve": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_sop_vocabulary_only_contains_approved_sops": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_scan_name_parts_benign_and_missing_letter": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_scan_model_requests_errors_are_loud": "passed",
+        "tests/unit/test_guard_scan_vault_units.py::test_pricing_branches": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[- just\\n- a list\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: allow\\nrules: []\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: nope\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [1]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{effect: allow}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: maybe}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: allow, detokenize: nope}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: allow, when: nope}]\\nwork_queues: {}\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: []\\nwork_queues: nope\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [\\n]": "passed",
+        "tests/unit/test_policy_validation_units.py::test_missing_policy_file_is_rejected": "passed",
+        "tests/unit/test_policy_validation_units.py::test_evaluation_branches": "passed",
+        "tests/unit/test_policy_validation_units.py::test_unknown_when_key_denies": "passed",
+        "tests/unit/test_report_dirty_tracked_units.py::test_modified_tracked_file_outside_reports_is_refused": "passed",
+        "tests/unit/test_runner_extra.py::test_runner_handles_genuine_latin1_file": "passed",
+        "tests/unit/test_runner_fallback_units.py::test_pipeline_exception_is_isolated_and_flagged": "passed",
+        "tests/unit/test_tokenizer_units.py::test_clean_letter_is_not_fail_closed": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Patient lives at 12 Elm Street.-residual_address]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Records were mailed to 4400 Oak Avenue.-residual_address]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Reply to Springfield, IL 62704.-residual_address]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[SSN 123-45-6789.-residual_ssn]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Call (312) 555-0147.-residual_phone]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Write to jane.doe@example.com.-residual_email]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Subscriber born 1955-05-05.-residual_birth_date]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Call Provider Services at 1-800-555-0142.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Send appeals to the Appeals Department, 100 Main Street.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Fax our claims office at (312) 555-0111.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Email claims@acme-health.example for help.]": "passed",
+        "tests/unit/test_tokenizer_units.py::test_patient_attributed_contact_in_payer_sentence_fails_closed": "passed",
+        "tests/unit/test_tokenizer_units.py::test_name_parts_and_benign_words": "passed",
+        "tests/unit/test_tokenizer_units.py::test_missing_patient_and_garbled_fail_closed": "passed",
+        "tests/unit/test_tokenizer_units.py::test_label_words_and_header_line": "passed"
+      }
     }
   ],
+  "batch_exit": 0,
+  "eval_stdout": "Category accuracy: 12/12 (100.0%)\nAction accuracy: 12/12 (100.0%)\nHuman-review accuracy: 12/12 (100.0%)\nPolicy denials: 0\nTotal cost (USD): $0.000000\nPHI leak count: 0\n  (of which patient-name-part leaks: 0)\n",
+  "eval_exit": 0,
   "mutations": [
     {
       "id": "M1",
@@ -263,24 +862,50 @@
       "description": "Drop correlation_id from audit entries",
       "caught": true,
       "first_failure": "FAILED tests/edge/test_E24_gateway_choke_point.py::test_E24_gateway_choke_point"
+    },
+    {
+      "id": "M9",
+      "description": "Remove patient-name-part tokenization",
+      "caught": true,
+      "first_failure": "FAILED tests/edge_v2/test_V01_name_part_zero_leak.py::test_V01_name_part_zero_leak"
+    },
+    {
+      "id": "M10",
+      "description": "Fail closed on ANY contact detail (payer context ignored)",
+      "caught": true,
+      "first_failure": "FAILED tests/edge_v2/test_V05_payer_contact_not_phi.py::test_V05_payer_contact_not_phi"
+    },
+    {
+      "id": "M11",
+      "description": "Re-insert a letter-specific injection phrase into the mock",
+      "caught": true,
+      "first_failure": "FAILED tests/edge_v2/test_V09_no_phrase_hardcoding.py::test_V09_no_phrase_hardcoding"
+    },
+    {
+      "id": "M12",
+      "description": "Bedrock adapter emits one user message per tool result",
+      "caught": true,
+      "first_failure": "FAILED tests/edge_v2/test_V10_converse_conformance.py::test_V10_converse_conformance"
+    },
+    {
+      "id": "M13",
+      "description": "Leak scanner ignores name parts",
+      "caught": true,
+      "first_failure": "FAILED tests/edge_v2/test_V04_scanner_sees_name_parts.py::test_V04_scanner_sees_name_parts"
+    },
+    {
+      "id": "M14",
+      "description": "verify_frozen treats skipped git checks as a pass",
+      "caught": true,
+      "first_failure": "FAILED tests/edge_v2/test_V13_verify_frozen_honesty.py::test_V13_verify_frozen_honesty"
     }
   ],
-  "mutations_caught": 8,
-  "eval_summary": {
-    "total": 12,
-    "category_correct": 12,
-    "category_accuracy": 1.0,
-    "action_correct": 12,
-    "action_accuracy": 1.0,
-    "human_review_correct": 12,
-    "human_review_accuracy": 1.0,
-    "policy_denials": 0,
-    "total_cost_usd": 0.0,
-    "phi_leak_count": 0,
-    "mismatches": [],
-    "leak_findings": []
+  "hardcoding": {
+    "exit": 0,
+    "output": "scan_hardcoding: OK (14 files scanned, 0 violations)"
   },
-  "eval_stdout": "Category accuracy: 12/12 (100.0%)\r\nAction accuracy: 12/12 (100.0%)\r\nHuman-review accuracy: 12/12 (100.0%)\r\nPolicy denials: 0\r\nTotal cost (USD): $0.000000\r\nPHI leak count: 0",
-  "hardcoding_scan": "scan_hardcoding: OK (13 files scanned, 0 violations)",
-  "verify_frozen": "verify_frozen: OK (all manifests and edge-frozen diff clean)"
+  "verify_frozen": {
+    "exit": 0,
+    "output": "[PASS] data pack manifest: 24 files\n[PASS] tests/edge: manifest hashes + file set: 32 files\n[PASS] tests/edge: git diff vs baseline 0f0aef5: clean\n[PASS] tests/edge: allowed amendments only: 2 declared change(s)\n[PASS] tests/edge_v2: manifest hashes + file set: 19 files\n[PASS] tests/edge_v2: git diff vs baseline 0547e7a: clean\n[PASS] tests/edge_v2: allowed amendments only: no changes since original freeze\n[PASS] data pack + scripts vs baseline: clean\nverify_frozen: all frozen checks passed"
+  }
 }

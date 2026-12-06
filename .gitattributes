@@ -1,0 +1,5 @@
+# Keep every text file LF in the working tree on all platforms. The frozen-suite manifests
+# (tests/edge/MANIFEST.sha256, tests/edge_v2/MANIFEST.sha256, docs/DATA_MANIFEST.sha256) hash exact
+# bytes, so Windows autocrlf conversion would otherwise make verify_frozen.py report mismatches.
+* text=auto eol=lf
+*.docx binary
