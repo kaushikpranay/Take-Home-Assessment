@@ -97,6 +97,17 @@ The leak scan now also searches for patient-name parts (not only full values) an
 
 Live run: NOT YET EXECUTED
 
+To run it for real (PowerShell, after `pip install -r requirements.txt`):
+
+```powershell
+Copy-Item .env.example .env        # then set LLM_MODE=live, AWS_REGION, BEDROCK_MODEL_ID and AWS credentials
+python scripts/check_live.py --with-tools   # one tiny call, no PHI; prints model, region, tokens, est. cost, and a fix hint on failure
+python run.py --input documents/ --mode live
+python eval.py
+```
+
+Put the model's real per-token price in `config/pricing.yaml` first (unknown models use a conservative default). Repeat `run.py` + `eval.py` three times and record the numbers, the model id and the date here; live results can differ from the mock results.
+
 No AWS credentials were available when this was built. Live mode (`BedrockConverseProvider`) is covered by tests that drive it with a fake client (request format, alternation, PHI-free payloads, limits, retries) but has not run against the real service. Replace this section with the model id, date and measured `eval.py` output after a real run.
 
 ## Mock-Mode Statement

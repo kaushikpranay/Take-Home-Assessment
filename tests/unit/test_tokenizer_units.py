@@ -6,7 +6,7 @@ import pathlib
 
 import pytest
 
-from tests.edge.helpers import REPO_ROOT, ensure_src_on_path
+from tests.edge.helpers import ensure_src_on_path
 
 ensure_src_on_path()
 
