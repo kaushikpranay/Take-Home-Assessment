@@ -27,3 +27,8 @@ Tracks every test-loop iteration after the `edge-frozen` baseline.
 - V08 variant (HTML comment before the header, no punctuation) made the guard swallow the legitimate first paragraph. Fixed: paragraph-aware stripping.
 - Test defects: V01 count threshold guessed; V15 placeholder check looked at the token instead of the line; G4 matched its own banned-word list; V10 failed at collection on old code; V03 could pass vacuously (now asserts a part token exists). All fixed BEFORE the freeze.
 - Verification: 1500-letter tokenizer fuzz (regex metacharacters, accents, CRLF, label variants): 0 exceptions, 0 ID leaks, 0 name-part leaks (suffix "III" is intentionally not a part). 14/14 mutations caught.
+
+## v2 Iteration 3 (Python 3.9 compatibility, found by the owner's agent on macOS)
+- **Trigger**: the owner's agent ran the suite on system Python 3.9.6: 96 passed, 1 failed (V16: `zip(strict=True)` is Python 3.10+).
+- **Fix**: human-authorized one-line amendment of V16 (docs/TEST_AMENDMENTS.md, amendment 3) plus a unit test that checks every tracked Python file for 3.10+ only syntax and `zip(strict=...)`.
+- **Verification**: full suite on Python 3.12.3 and on Python 3.9.25 (one test, G2 "README runs", cannot run in my sandbox's 3.9 build because that standalone Python cannot create a nested venv; it passed on the owner's Mac).
