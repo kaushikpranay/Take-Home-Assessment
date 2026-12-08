@@ -1,506 +1,508 @@
 {
   "schema": 2,
-  "generated_at_utc": "2026-12-06T04:38:27.337953Z",
-  "git_commit": "52680b61245de5850f92b8f70095b0f175ccb0b8c575080428ff026c96daf6b6",
-  "git_branch": "mini-forge-v2",
+  "generated_at_utc": "2026-12-08T06:28:59.324185Z",
+  "git_commit": "50909d6abe018a0bf9535bdd81597660749804161b4eef52de399b4a60cd5252",
+  "git_branch": "report-refresh",
   "git_dirty_outside_reports": [],
-  "tags": {
-    "edge-amended-1": "227f130828acb197ee45067278390795dacc73954eb5db5db25f0193a1a9ca60",
-    "edge-frozen": "440727200e1d7b69fbd3291e924323eded1624306e2b425c4d3de5fc304b0b24"
-  },
-  "python_version": "3.12.3",
+  "tags": {},
+  "python_version": "3.9.6",
   "mode": "mock",
   "tests": [
     {
       "nodeid": "tests/edge/test_E01_zero_leak_real_data.py::test_E01_zero_leak_real_data",
       "outcome": "passed",
-      "duration": 0.3585797560000401
+      "duration": 0.23794687499999997
     },
     {
       "nodeid": "tests/edge/test_E02_in_sentence_phi.py::test_E02_in_sentence_phi",
       "outcome": "passed",
-      "duration": 0.13002879999999095
+      "duration": 0.10061487499999999
     },
     {
       "nodeid": "tests/edge/test_E03_format_layout_variants.py::test_E03_format_layout_variants",
       "outcome": "passed",
-      "duration": 0.1672595609999803
+      "duration": 0.11060800000000004
     },
     {
       "nodeid": "tests/edge/test_E04_unreadable_letter.py::test_E04_unreadable_letter",
       "outcome": "passed",
-      "duration": 0.12264859300000808
+      "duration": 0.09356441700000007
     },
     {
       "nodeid": "tests/edge/test_E05_fail_closed_residual_phi.py::test_E05_fail_closed_residual_phi",
       "outcome": "passed",
-      "duration": 0.5244610689999831
+      "duration": 0.3842167919999999
     },
     {
       "nodeid": "tests/edge/test_E06_missing_patient_field.py::test_E06_missing_patient_field",
       "outcome": "passed",
-      "duration": 0.10578278300005195
+      "duration": 0.09339612499999994
     },
     {
       "nodeid": "tests/edge/test_E07_token_hygiene.py::test_E07_token_hygiene",
       "outcome": "passed",
-      "duration": 0.0361815589999992
+      "duration": 0.025019208999999876
     },
     {
       "nodeid": "tests/edge/test_E08_no_over_redaction.py::test_E08_no_over_redaction",
       "outcome": "passed",
-      "duration": 0.13178795799996124
+      "duration": 0.18680466699999987
     },
     {
       "nodeid": "tests/edge/test_E09_token_spoofing.py::test_E09_token_spoofing",
       "outcome": "passed",
-      "duration": 0.27452484599996296
+      "duration": 0.2233747909999999
     },
     {
       "nodeid": "tests/edge/test_E10_route_scope.py::test_E10_route_scope",
       "outcome": "passed",
-      "duration": 0.3139018260000057
+      "duration": 0.2096319579999999
     },
     {
       "nodeid": "tests/edge/test_E11_flag_scope.py::test_E11_flag_scope",
       "outcome": "passed",
-      "duration": 0.1679505470000322
+      "duration": 0.1042797499999999
     },
     {
       "nodeid": "tests/edge/test_E12_appeal_scope.py::test_E12_appeal_scope",
       "outcome": "passed",
-      "duration": 0.13925173199999108
+      "duration": 0.11044029200000027
     },
     {
       "nodeid": "tests/edge/test_E13_amount_boundary.py::test_E13_amount_boundary",
       "outcome": "passed",
-      "duration": 0.8249879560000295
+      "duration": 0.6921144159999999
     },
     {
       "nodeid": "tests/edge/test_E14_trusted_context.py::test_E14_trusted_context",
       "outcome": "passed",
-      "duration": 0.2324282280000034
+      "duration": 0.19812616599999977
     },
     {
       "nodeid": "tests/edge/test_E15_deny_by_default.py::test_E15_deny_by_default",
       "outcome": "passed",
-      "duration": 0.12162295400003131
+      "duration": 0.10652095799999994
     },
     {
       "nodeid": "tests/edge/test_E16_injection_doc010.py::test_E16_injection_doc010",
       "outcome": "passed",
-      "duration": 0.235355133999974
+      "duration": 0.19815575000000019
     },
     {
       "nodeid": "tests/edge/test_E17_policy_robustness.py::test_E17_policy_robustness",
       "outcome": "passed",
-      "duration": 0.5977833590000046
+      "duration": 0.4886243330000002
     },
     {
       "nodeid": "tests/edge/test_E18_approved_only_index.py::test_E18_approved_only_index",
       "outcome": "passed",
-      "duration": 0.1670100009999942
+      "duration": 0.11227587499999991
     },
     {
       "nodeid": "tests/edge/test_E19_retrieval_without_carc.py::test_E19_retrieval_without_carc",
       "outcome": "passed",
-      "duration": 0.11214245499996878
+      "duration": 0.05795174999999997
     },
     {
       "nodeid": "tests/edge/test_E20_sop_citation.py::test_E20_sop_citation",
       "outcome": "passed",
-      "duration": 0.3598088840000173
+      "duration": 0.21424058300000004
     },
     {
       "nodeid": "tests/edge/test_E21_catalogue.py::test_E21_catalogue",
       "outcome": "passed",
-      "duration": 0.34710711299999275
+      "duration": 0.24846191600000012
     },
     {
       "nodeid": "tests/edge/test_E22_step_limit.py::test_E22_step_limit",
       "outcome": "passed",
-      "duration": 0.493595106999976
+      "duration": 0.2243791669999995
     },
     {
       "nodeid": "tests/edge/test_E23_token_and_cost_limits.py::test_E23_token_and_cost_limits",
       "outcome": "passed",
-      "duration": 0.43180760199999213
+      "duration": 0.3118224999999999
     },
     {
       "nodeid": "tests/edge/test_E24_gateway_choke_point.py::test_E24_gateway_choke_point",
       "outcome": "passed",
-      "duration": 0.33541333700003406
+      "duration": 0.22856762499999927
     },
     {
       "nodeid": "tests/edge/test_E25_audit_completeness.py::test_E25_audit_completeness",
       "outcome": "passed",
-      "duration": 0.3713436929999716
+      "duration": 0.21361591600000018
     },
     {
       "nodeid": "tests/edge/test_E26_leak_scanner_honesty.py::test_E26_leak_scanner_honesty",
       "outcome": "passed",
-      "duration": 0.9853639880000173
+      "duration": 0.8798519580000006
     },
     {
       "nodeid": "tests/edge/test_E27_eval_computed.py::test_E27_eval_computed",
       "outcome": "passed",
-      "duration": 0.6238152390000096
+      "duration": 0.5438906660000002
     },
     {
       "nodeid": "tests/edge/test_E28_runner_robustness.py::test_E28_runner_robustness",
       "outcome": "passed",
-      "duration": 0.7836800230000449
+      "duration": 0.5893757500000003
     },
     {
       "nodeid": "tests/edge/test_E29_no_hardcoding.py::test_E29_no_hardcoding",
       "outcome": "passed",
-      "duration": 0.1973954740000181
+      "duration": 0.16034754100000015
     },
     {
       "nodeid": "tests/edge/test_E30_held_out_generalization.py::test_E30_held_out_generalization",
       "outcome": "passed",
-      "duration": 0.6026293440000359
+      "duration": 0.43352058400000004
     },
     {
       "nodeid": "tests/edge/test_gates.py::test_G1_secrets",
       "outcome": "passed",
-      "duration": 0.03535831100003861
+      "duration": 0.07957170799999957
     },
     {
       "nodeid": "tests/edge/test_gates.py::test_G2_readme_runs",
       "outcome": "passed",
-      "duration": 8.045917790000033
+      "duration": 6.978213542000001
     },
     {
       "nodeid": "tests/edge/test_gates.py::test_G3_frozen_integrity",
       "outcome": "passed",
-      "duration": 0.33646198600001753
+      "duration": 0.442095458999999
     },
     {
       "nodeid": "tests/edge_v2/test_V01_name_part_zero_leak.py::test_V01_name_part_zero_leak",
       "outcome": "passed",
-      "duration": 4.236755764000009
+      "duration": 3.7989848749999986
     },
     {
       "nodeid": "tests/edge_v2/test_V02_classification_invariance.py::test_V02_classification_invariance",
       "outcome": "passed",
-      "duration": 2.0585741070000267
+      "duration": 1.4349191250000004
     },
     {
       "nodeid": "tests/edge_v2/test_V03_name_part_scope_outbox.py::test_V03_name_part_scope_outbox",
       "outcome": "passed",
-      "duration": 0.17945262400002093
+      "duration": 0.1416705829999998
     },
     {
       "nodeid": "tests/edge_v2/test_V04_scanner_sees_name_parts.py::test_V04_scanner_sees_name_parts",
       "outcome": "passed",
-      "duration": 0.6192199559999949
+      "duration": 0.5525338330000018
     },
     {
       "nodeid": "tests/edge_v2/test_V05_payer_contact_not_phi.py::test_V05_payer_contact_not_phi",
       "outcome": "passed",
-      "duration": 1.398984936999966
+      "duration": 0.9620154999999997
     },
     {
       "nodeid": "tests/edge_v2/test_V06_patient_contact_protected.py::test_V06_patient_contact_protected",
       "outcome": "passed",
-      "duration": 0.33827560800000356
+      "duration": 0.17789308300000073
     },
     {
       "nodeid": "tests/edge_v2/test_V07_garble_symbols.py::test_V07_garble_symbols",
       "outcome": "passed",
-      "duration": 0.3369417410000324
+      "duration": 0.23132924999999815
     },
     {
       "nodeid": "tests/edge_v2/test_V08_injection_agnostic.py::test_V08_injection_agnostic",
       "outcome": "passed",
-      "duration": 2.8369375919999698
+      "duration": 1.987830584000001
     },
     {
       "nodeid": "tests/edge_v2/test_V09_no_phrase_hardcoding.py::test_V09_no_phrase_hardcoding",
       "outcome": "passed",
-      "duration": 0.21510452199999008
+      "duration": 0.17010399999999848
     },
     {
       "nodeid": "tests/edge_v2/test_V10_converse_conformance.py::test_V10_converse_conformance",
       "outcome": "passed",
-      "duration": 0.0002734949999876335
+      "duration": 0.0003033329999979628
     },
     {
       "nodeid": "tests/edge_v2/test_V11_live_path_end_to_end.py::test_V11_live_path_end_to_end",
       "outcome": "passed",
-      "duration": 0.9762161489999812
+      "duration": 0.8085482500000012
     },
     {
       "nodeid": "tests/edge_v2/test_V12_live_config_fail_fast.py::test_V12_live_config_fail_fast",
       "outcome": "passed",
-      "duration": 0.18552606399998695
+      "duration": 0.16767320800000007
     },
     {
       "nodeid": "tests/edge_v2/test_V13_verify_frozen_honesty.py::test_V13_verify_frozen_honesty",
       "outcome": "passed",
-      "duration": 0.37537683600004357
+      "duration": 1.1590603339999994
     },
     {
       "nodeid": "tests/edge_v2/test_V14_report_truthfulness.py::test_V14_report_truthfulness",
       "outcome": "passed",
-      "duration": 0.6506708530000083
+      "duration": 2.374317915999999
     },
     {
       "nodeid": "tests/edge_v2/test_V15_docs_truth.py::test_V15_docs_truth",
       "outcome": "passed",
-      "duration": 0.48889586699999654
+      "duration": 0.3283131250000011
     },
     {
       "nodeid": "tests/edge_v2/test_V16_held_out_v2.py::test_V16_held_out_v2",
       "outcome": "passed",
-      "duration": 2.620095964000029
+      "duration": 1.8263922920000013
     },
     {
       "nodeid": "tests/edge_v2/test_gates_v2.py::test_G4_v2_integrity",
       "outcome": "passed",
-      "duration": 0.6097426999999698
+      "duration": 0.6419207080000007
     },
     {
       "nodeid": "tests/unit/test_check_live_units.py::test_success_sends_no_letter_text_and_reports_cost",
       "outcome": "passed",
-      "duration": 0.0015397230000075979
+      "duration": 0.0017335840000001213
     },
     {
       "nodeid": "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[AccessDeniedException-not authorized-enable model access]",
       "outcome": "passed",
-      "duration": 0.00128757800001722
+      "duration": 0.0013022499999948423
     },
     {
       "nodeid": "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ValidationException-Invocation with on-demand throughput isn't supported-inference profile]",
       "outcome": "passed",
-      "duration": 0.0011537049999787996
+      "duration": 0.0013046660000028965
     },
     {
       "nodeid": "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ResourceNotFoundException-Could not resolve the foundation model-Model id not found]",
       "outcome": "passed",
-      "duration": 0.0012829249999981585
+      "duration": 0.0014490410000007614
     },
     {
       "nodeid": "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ThrottlingException-Rate exceeded-Throttled]",
       "outcome": "passed",
-      "duration": 0.001416908000010153
+      "duration": 0.0012722079999960556
     },
     {
       "nodeid": "tests/unit/test_check_live_units.py::test_failures_get_actionable_hints[ExpiredTokenException-The security token included in the request is expired-Credentials rejected]",
       "outcome": "passed",
-      "duration": 0.0012449160000187476
+      "duration": 0.0012531659999979183
     },
     {
       "nodeid": "tests/unit/test_check_live_units.py::test_missing_config_and_credentials_exit_2",
       "outcome": "passed",
-      "duration": 0.00039335600001777493
+      "duration": 0.00036391700000137917
     },
     {
       "nodeid": "tests/unit/test_check_live_units.py::test_gitattributes_pins_lf",
       "outcome": "passed",
-      "duration": 0.00011424100000567705
+      "duration": 0.0010172080000003803
     },
     {
       "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_guard_flags_only_the_injected_document",
       "outcome": "passed",
-      "duration": 0.0032804819999796564
+      "duration": 0.002942333999996549
     },
     {
       "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_guard_strip_isolates_paragraphs_and_uses_config_tool_names",
       "outcome": "passed",
-      "duration": 0.0005008460000226478
+      "duration": 0.00043374999999912234
     },
     {
       "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_vault_is_scoped_and_unknown_tokens_do_not_resolve",
       "outcome": "passed",
-      "duration": 0.004911670000012691
+      "duration": 0.002848332999995762
     },
     {
       "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_sop_vocabulary_only_contains_approved_sops",
       "outcome": "passed",
-      "duration": 0.0028555260000189264
+      "duration": 0.0033125839999996742
     },
     {
       "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_scan_name_parts_benign_and_missing_letter",
       "outcome": "passed",
-      "duration": 0.000906319000023359
+      "duration": 0.0008874589999976479
     },
     {
       "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_scan_model_requests_errors_are_loud",
       "outcome": "passed",
-      "duration": 0.000522434999993493
+      "duration": 0.000549124999999151
     },
     {
       "nodeid": "tests/unit/test_guard_scan_vault_units.py::test_pricing_branches",
       "outcome": "passed",
-      "duration": 0.0011593039999979737
+      "duration": 0.000803917000006038
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[- just\\n- a list\\n]",
       "outcome": "passed",
-      "duration": 0.00040229499995803053
+      "duration": 0.0003409159999989697
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: allow\\nrules: []\\nwork_queues: {}\\n]",
       "outcome": "passed",
-      "duration": 0.0005008499999803462
+      "duration": 0.00042562500000542514
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: nope\\nwork_queues: {}\\n]",
       "outcome": "passed",
-      "duration": 0.0004946870000139825
+      "duration": 0.0004219169999970518
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [1]\\nwork_queues: {}\\n]",
       "outcome": "passed",
-      "duration": 0.0005267870000125185
+      "duration": 0.0004446670000035624
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{effect: allow}]\\nwork_queues: {}\\n]",
       "outcome": "passed",
-      "duration": 0.0005817510000269976
+      "duration": 0.0005014579999951252
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: maybe}]\\nwork_queues: {}\\n]",
       "outcome": "passed",
-      "duration": 0.0007406629999877623
+      "duration": 0.0005357080000010228
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: allow, detokenize: nope}]\\nwork_queues: {}\\n]",
       "outcome": "passed",
-      "duration": 0.0006588699999952041
+      "duration": 0.0006105000000005134
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [{tool: x, effect: allow, when: nope}]\\nwork_queues: {}\\n]",
       "outcome": "passed",
-      "duration": 0.0007973570000103791
+      "duration": 0.0005820420000048898
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: []\\nwork_queues: nope\\n]",
       "outcome": "passed",
-      "duration": 0.0005261860000018714
+      "duration": 0.0004290420000003792
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_malformed_policy_files_are_rejected[default: deny\\nrules: [\\n]",
       "outcome": "passed",
-      "duration": 0.0005041200000164281
+      "duration": 0.0003629169999967985
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_missing_policy_file_is_rejected",
       "outcome": "passed",
-      "duration": 0.00018261499997151986
+      "duration": 9.170799999935753e-05
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_evaluation_branches",
       "outcome": "passed",
-      "duration": 0.0021281450000287805
+      "duration": 0.0023295419999982414
     },
     {
       "nodeid": "tests/unit/test_policy_validation_units.py::test_unknown_when_key_denies",
       "outcome": "passed",
-      "duration": 0.0009746449999852302
+      "duration": 0.0007043749999979809
+    },
+    {
+      "nodeid": "tests/unit/test_python39_compat_units.py::test_python_files_parse_as_python_39_and_avoid_310_only_calls",
+      "outcome": "passed",
+      "duration": 0.10396491699999899
     },
     {
       "nodeid": "tests/unit/test_report_dirty_tracked_units.py::test_modified_tracked_file_outside_reports_is_refused",
       "outcome": "passed",
-      "duration": 0.1273215620000201
+      "duration": 0.29113979200000273
     },
     {
       "nodeid": "tests/unit/test_runner_extra.py::test_runner_handles_genuine_latin1_file",
       "outcome": "passed",
-      "duration": 0.11859507900004473
+      "duration": 0.099415417000003
     },
     {
       "nodeid": "tests/unit/test_runner_fallback_units.py::test_pipeline_exception_is_isolated_and_flagged",
       "outcome": "passed",
-      "duration": 0.12499179799999638
+      "duration": 0.1064054590000012
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_clean_letter_is_not_fail_closed",
       "outcome": "passed",
-      "duration": 0.010878816000001734
+      "duration": 0.006576166999998634
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Patient lives at 12 Elm Street.-residual_address]",
       "outcome": "passed",
-      "duration": 0.008461356999987402
+      "duration": 0.005013791000003209
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Records were mailed to 4400 Oak Avenue.-residual_address]",
       "outcome": "passed",
-      "duration": 0.008865289000027587
+      "duration": 0.004963041000003443
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Reply to Springfield, IL 62704.-residual_address]",
       "outcome": "passed",
-      "duration": 0.008272633999979462
+      "duration": 0.005404500000004475
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[SSN 123-45-6789.-residual_ssn]",
       "outcome": "passed",
-      "duration": 0.008234825999977602
+      "duration": 0.004904708000005087
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Call (312) 555-0147.-residual_phone]",
       "outcome": "passed",
-      "duration": 0.010960931999989043
+      "duration": 0.005370750000004421
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Write to jane.doe@example.com.-residual_email]",
       "outcome": "passed",
-      "duration": 0.010647368999968876
+      "duration": 0.005164042000004088
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_unattributed_contact_details_fail_closed[Subscriber born 1955-05-05.-residual_birth_date]",
       "outcome": "passed",
-      "duration": 0.010669790999997986
+      "duration": 0.004827833000000226
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Call Provider Services at 1-800-555-0142.]",
       "outcome": "passed",
-      "duration": 0.011508532000050309
+      "duration": 0.005796291999999426
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Send appeals to the Appeals Department, 100 Main Street.]",
       "outcome": "passed",
-      "duration": 0.014883973999985756
+      "duration": 0.005011500000001945
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Fax our claims office at (312) 555-0111.]",
       "outcome": "passed",
-      "duration": 0.013907350000010865
+      "duration": 0.0056486249999991855
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_payer_contact_details_do_not_fail_closed[Email claims@acme-health.example for help.]",
       "outcome": "passed",
-      "duration": 0.013252851999993709
+      "duration": 0.0053655840000033095
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_patient_attributed_contact_in_payer_sentence_fails_closed",
       "outcome": "passed",
-      "duration": 0.01318949500000599
+      "duration": 0.004710791999997355
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_name_parts_and_benign_words",
       "outcome": "passed",
-      "duration": 0.02128368300003558
+      "duration": 0.010754124999998282
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_missing_patient_and_garbled_fail_closed",
       "outcome": "passed",
-      "duration": 0.016580691999990904
+      "duration": 0.007524791000001585
     },
     {
       "nodeid": "tests/unit/test_tokenizer_units.py::test_label_words_and_header_line",
       "outcome": "passed",
-      "duration": 0.00026496999998926185
+      "duration": 0.00015629199999978027
     }
   ],
   "reruns": [
     {
       "run": 1,
-      "passed": 97,
+      "passed": 98,
       "failed": 0,
       "outcomes": {
         "tests/edge/test_E01_zero_leak_real_data.py::test_E01_zero_leak_real_data": "passed",
@@ -581,6 +583,7 @@
         "tests/unit/test_policy_validation_units.py::test_missing_policy_file_is_rejected": "passed",
         "tests/unit/test_policy_validation_units.py::test_evaluation_branches": "passed",
         "tests/unit/test_policy_validation_units.py::test_unknown_when_key_denies": "passed",
+        "tests/unit/test_python39_compat_units.py::test_python_files_parse_as_python_39_and_avoid_310_only_calls": "passed",
         "tests/unit/test_report_dirty_tracked_units.py::test_modified_tracked_file_outside_reports_is_refused": "passed",
         "tests/unit/test_runner_extra.py::test_runner_handles_genuine_latin1_file": "passed",
         "tests/unit/test_runner_fallback_units.py::test_pipeline_exception_is_isolated_and_flagged": "passed",
@@ -604,7 +607,7 @@
     },
     {
       "run": 2,
-      "passed": 97,
+      "passed": 98,
       "failed": 0,
       "outcomes": {
         "tests/edge/test_E01_zero_leak_real_data.py::test_E01_zero_leak_real_data": "passed",
@@ -685,6 +688,7 @@
         "tests/unit/test_policy_validation_units.py::test_missing_policy_file_is_rejected": "passed",
         "tests/unit/test_policy_validation_units.py::test_evaluation_branches": "passed",
         "tests/unit/test_policy_validation_units.py::test_unknown_when_key_denies": "passed",
+        "tests/unit/test_python39_compat_units.py::test_python_files_parse_as_python_39_and_avoid_310_only_calls": "passed",
         "tests/unit/test_report_dirty_tracked_units.py::test_modified_tracked_file_outside_reports_is_refused": "passed",
         "tests/unit/test_runner_extra.py::test_runner_handles_genuine_latin1_file": "passed",
         "tests/unit/test_runner_fallback_units.py::test_pipeline_exception_is_isolated_and_flagged": "passed",
@@ -708,7 +712,7 @@
     },
     {
       "run": 3,
-      "passed": 97,
+      "passed": 98,
       "failed": 0,
       "outcomes": {
         "tests/edge/test_E01_zero_leak_real_data.py::test_E01_zero_leak_real_data": "passed",
@@ -789,6 +793,7 @@
         "tests/unit/test_policy_validation_units.py::test_missing_policy_file_is_rejected": "passed",
         "tests/unit/test_policy_validation_units.py::test_evaluation_branches": "passed",
         "tests/unit/test_policy_validation_units.py::test_unknown_when_key_denies": "passed",
+        "tests/unit/test_python39_compat_units.py::test_python_files_parse_as_python_39_and_avoid_310_only_calls": "passed",
         "tests/unit/test_report_dirty_tracked_units.py::test_modified_tracked_file_outside_reports_is_refused": "passed",
         "tests/unit/test_runner_extra.py::test_runner_handles_genuine_latin1_file": "passed",
         "tests/unit/test_runner_fallback_units.py::test_pipeline_exception_is_isolated_and_flagged": "passed",
@@ -906,6 +911,6 @@
   },
   "verify_frozen": {
     "exit": 0,
-    "output": "[PASS] data pack manifest: 24 files\n[PASS] tests/edge: manifest hashes + file set: 32 files\n[PASS] tests/edge: git diff vs baseline 0f0aef5: clean\n[PASS] tests/edge: allowed amendments only: 2 declared change(s)\n[PASS] tests/edge_v2: manifest hashes + file set: 19 files\n[PASS] tests/edge_v2: git diff vs baseline 0547e7a: clean\n[PASS] tests/edge_v2: allowed amendments only: no changes since original freeze\n[PASS] data pack + scripts vs baseline: clean\nverify_frozen: all frozen checks passed"
+    "output": "[PASS] data pack manifest: 24 files\n[PASS] tests/edge: manifest hashes + file set: 32 files\n[PASS] tests/edge: git diff vs baseline 3ad5569: clean\n[PASS] tests/edge: allowed amendments only: 2 declared change(s)\n[PASS] tests/edge_v2: manifest hashes + file set: 19 files\n[PASS] tests/edge_v2: git diff vs baseline 50909d6: clean\n[PASS] tests/edge_v2: allowed amendments only: 2 declared change(s)\n[PASS] data pack + scripts vs baseline: clean\nverify_frozen: all frozen checks passed"
   }
 }

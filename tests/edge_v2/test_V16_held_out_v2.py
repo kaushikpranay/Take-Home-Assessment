@@ -37,7 +37,7 @@ def _shuffle_header(text: str, rng: random.Random) -> str:
     idx = [i for i, ln in enumerate(lines) if ln.startswith(HEADER_PREFIXES + tuple(n for _, n in LABELS))]
     block = [lines[i] for i in idx]
     rng.shuffle(block)
-    for i, ln in zip(idx, block, strict=True):
+    for i, ln in zip(idx, block):  # equal lengths by construction (both come from `idx`)
         lines[i] = ln
     return "\n".join(lines)
 

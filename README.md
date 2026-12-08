@@ -4,7 +4,7 @@ Mini-Forge is an unattended batch payer-denial triage system that processes heal
 
 ## Setup on Localhost
 
-1. **Create and activate a virtual environment (Python 3.12+):**
+1. **Create and activate a virtual environment (Python 3.9 or newer; developed on 3.12, test suite also run on 3.9):**
    ```bash
    python -m venv .venv
    # Windows PowerShell:
